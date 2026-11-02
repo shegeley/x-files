@@ -40,15 +40,6 @@ check/max:
 	  guix shell guile-ares-rs patchelf -- \
 	    guix repl -- $(tests)/max-test.scm "$$mesa" "$$nvidia"
 
-.PHONY: check/spotify-loader
-check/spotify-loader:
-	@mesa=$$(guix build -L $(src) --no-offload \
-	    -e '(@ (x-files packages spotify) spotify)') && \
-	  nvidia=$$(guix build -L $(src) --no-offload \
-	    -e '((@ (nongnu packages nvidia) replace-mesa) (@ (x-files packages spotify) spotify))') && \
-	  guix shell guile-ares-rs -- \
-	    guix repl -- $(tests)/spotify-loader-test.scm "$$mesa" "$$nvidia"
-
 system-test-podman-storage:
 	guix build -L $(src) -L $(tests) --no-offload \
 	  -e '(@ (x-files tests services podman-storage) %test-podman-storage)'

@@ -26,7 +26,7 @@
 (define (cfg c k) (assoc-ref c k))
 
 (define (spotify-launcher config)
-  "Return a computed-file for a shell wrapper that applies configured flags."
+  "Return a launcher passing configured flags and runtime arguments literally."
   (let* ((pkg      (cfg config 'package))
          (data-dir (cfg config 'data-dir))
          (extra    (cfg config 'extra-args))
@@ -35,23 +35,37 @@
                         (list (string-append "--datapath=" data-dir))
                         '())
                     extra)))
-    (computed-file "spotify"
+    (program-file "spotify"
+      #~(let ((binary #$(file-append pkg "/bin/spotify")))
+          (apply execl binary binary
+                 (append '#$args (cdr (command-line))))))))
+
+(define (spotify-desktop-entry config launcher)
+  "Keep the package's desktop metadata and launch with the configured flags."
+  (computed-file "spotify.desktop"
+    (with-imported-modules '((guix build utils))
       #~(begin
-          (call-with-output-file #$output
-            (lambda (port)
-              (format port "#!/bin/sh\nexec ~a ~a \"$@\"\n"
-                      #$(file-append pkg "/bin/spotify")
-                      #$(string-join args " "))))
-          (chmod #$output #o755)))))
+          (use-modules ((guix build utils) #:select (substitute*)))
+          (copy-file #$(file-append (cfg config 'package)
+                                   "/share/applications/spotify.desktop")
+                     #$output)
+          (chmod #$output #o644)
+          (substitute* #$output
+            (("^(Exec|TryExec)=[^\n]*" _ key)
+             (string-append key "=" #$launcher
+                            (if (string=? key "Exec") " %U" ""))))))))
 
 (define (spotify-need-launcher? config)
   (or (cfg config 'data-dir)
       (not (null? (cfg config 'extra-args)))))
 
 (define (spotify-home-files config)
-  "If flags are set, shadow the profile wrapper with a configured launcher."
+  "Apply configured flags to both command-line and desktop launches."
   (if (spotify-need-launcher? config)
-      `((".local/bin/spotify" ,(spotify-launcher config)))
+      (let ((launcher (spotify-launcher config)))
+        `((".local/bin/spotify" ,launcher)
+          (".local/share/applications/spotify.desktop"
+           ,(spotify-desktop-entry config launcher))))
       '()))
 
 (define (spotify-activation config)
