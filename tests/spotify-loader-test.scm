@@ -7,9 +7,9 @@
              ((guix utils) #:select (with-environment-variables))
              ((srfi srfi-1) #:select (every)))
 
-(define %audio-probe
-  "(dynamic-func \"pa_context_new\" (dynamic-link \"libpulse.so.0\"))
-   (dynamic-func \"pw_init\" (dynamic-link \"libpipewire-0.3.so.0\"))")
+(define %audio-probes
+  '(("libpulse.so.0" . "pa_context_new")
+    ("libpipewire-0.3.so.0" . "pw_init")))
 
 (define (spotify-loader-tests package directory)
   (suite (string-append "Spotify audio loader: " package)
@@ -24,7 +24,13 @@
            (which "guile")))
         (with-environment-variables '(("DISPLAY" ":0") ("XAUTHORITY" "/dev/null")
                                       ("LD_LIBRARY_PATH" #f) ("LD_BIND_NOW" "1"))
-          (is (zero? (system* launcher "--no-auto-compile" "-c" %audio-probe))))))))
+          (is (zero?
+               (system* launcher "--no-auto-compile" "-c"
+                        (object->string
+                         `(for-each
+                           (lambda (probe)
+                             (dynamic-func (cdr probe) (dynamic-link (car probe))))
+                           ',%audio-probes))))))))))
 
 (let ((runner (make-suitbl))
       (directory (mkdtemp! "/tmp/spotify-loader-test-XXXXXX")))
