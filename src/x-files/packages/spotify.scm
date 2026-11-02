@@ -64,7 +64,7 @@ exec env \\
     "libnotify" "libx11" "libxcb" "libxcomposite" "libxcursor" "libxdamage"
     "libxext" "libxfixes" "libxi" "libxkbcommon" "libxrandr" "libxrender"
     "libxscrnsaver" "libxshmfence" "libxtst" "mesa" "nspr" "pango"
-    "gcc-toolchain" "eudev" "zlib"
+    "gcc-toolchain" "eudev" "zlib" "pulseaudio" "pipewire"
     "libdbusmenu" "fontconfig"))
 
 ;; The Spotify binary hard-links three Ayatana tray libraries; none exist in
