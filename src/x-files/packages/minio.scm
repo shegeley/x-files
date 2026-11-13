@@ -18,7 +18,7 @@
   ;; this is the hash of the binary actually running on zone51 -- the
   ;; fleet's only surviving copy -- re-pinned here so builds validate
   ;; against local/seeded store items instead of the dead URL.
-  '(("x86_64-linux"  . "0m2bx7wfhaa4y08fgid0s9gsn2aqdddnd8n5lr0ksnr70p9wbnj8")
+  '(("x86_64-linux"  . "0pw5zdji0a3k81y3gaw3gb3r3ldjb29j166in5an95kf5i8xhnvw")
     ("aarch64-linux" . "0gghsr7nhz8zgzfln5375cknxwrgh33y2wrz4jh7nwaiy4ncv0sw")))
 
 (define-public minio-server
