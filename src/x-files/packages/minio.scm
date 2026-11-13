@@ -18,7 +18,7 @@
   ;; this is the hash of the binary actually running on zone51 -- the
   ;; fleet's only surviving copy -- re-pinned here so builds validate
   ;; against local/seeded store items instead of the dead URL.
-  '(("x86_64-linux"  . "1ldgjbgd5fpcwvha8x7sapd5f7disld5sv3cajg3xxyi7khpajis")
+  '(("x86_64-linux"  . "0m2bx7wfhaa4y08fgid0s9gsn2aqdddnd8n5lr0ksnr70p9wbnj8")
     ("aarch64-linux" . "0gghsr7nhz8zgzfln5375cknxwrgh33y2wrz4jh7nwaiy4ncv0sw")))
 
 (define-public minio-server
@@ -33,9 +33,9 @@
       (source (origin
                 (method url-fetch)
                 (uri (string-append
-                      "https://dl.min.io/server/"
-                      "minio/release/" minio-target
-                      "/" binary-filename))
+                      "https://github.com/minio/minio/"
+                      "releases/download/" tag
+                      "/minio." minio-target "." tag))
                 (sha256 (base32 hash))))
       (build-system copy-build-system)
       (arguments
