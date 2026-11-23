@@ -210,16 +210,16 @@ account keys.")
 (define-public yandex-tracker-mcp
   (package
     (name "yandex-tracker-mcp")
-    (version "0.7.3")
+    (version "0.10.0")
     (source
      (origin
        (method url-fetch)
        (uri (string-append
-             "https://files.pythonhosted.org/packages/dd/c5/"
-             "c7ac8264ddb0f6f3057988ce31bbeef3d83fc99acd24e91d6ab16cd81287/"
+             "https://files.pythonhosted.org/packages/6b/89/"
+             "8e100d3ecb383babad0b0fa2e08385f7343b79d9dfaad3f714c6c9adcd18/"
              "yandex_tracker_mcp-" version ".tar.gz"))
        (sha256
-        (base32 "0c3742yj0kzs6qb819b4vz3wld20dl459i1bi49v76qbsidwbsp4"))))
+        (base32 "02xns1y5aqp8hr8xwhdjbxy4wwr1wm5c095lfyhgjasi36hznpsj"))))
     (build-system pyproject-build-system)
     (arguments
      (list
