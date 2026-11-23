@@ -80,16 +80,16 @@ and pluggable serializers.")
 (define-public python-grpcio-next
   (package
     (name "python-grpcio-next")
-    (version "1.78.0")
+    (version "1.85.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append
-             "https://files.pythonhosted.org/packages/06/8a/"
-             "3d098f35c143a89520e568e6539cc098fcd294495910e359889ce8741c84/"
+             "https://files.pythonhosted.org/packages/1e/48/"
+             "8e14d92cca434b448c7018654da80f574aea3663f7d1f87ed044455c45c6/"
              "grpcio-" version ".tar.gz"))
        (sha256
-        (base32 "1igiqjlywfsvrh2slpq0p3293vrwhzxaalsg2xf3fvsli58vk0kk"))))
+        (base32 "1d5qbrjscd294rkvcz2pq8xr1r6b4r5n77gmvcg7gf093dfz264f"))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -110,8 +110,8 @@ and pluggable serializers.")
     (inputs (list openssl zlib))
     (native-inputs (list python-setuptools python-wheel pkg-config))
     (home-page "https://grpc.io")
-    (synopsis "HTTP/2-based RPC framework (grpcio 1.78, bundled C-core)")
-    (description "Python bindings for the gRPC framework, built at version 1.78
+    (synopsis "HTTP/2-based RPC framework (grpcio 1.85, bundled C-core)")
+    (description "Python bindings for the gRPC framework, built at version 1.85
 from the vendored C-core so that recent generated stubs (which require the
 registered-method API) run correctly.")
     (license license:asl2.0)))
@@ -132,6 +132,16 @@ registered-method API) run correctly.")
 (define-public python-protobuf-6-pep420
   (package
     (inherit python-protobuf-6)
+    (version "6.33.6")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append
+             "https://files.pythonhosted.org/packages/66/70/"
+             "e908e9c5e52ef7c3a6c7902c9dfbb34c7e29c25d2f81ade3856445fd5c94/"
+             "protobuf-" version ".tar.gz"))
+       (sha256
+        (base32 "0dc1yfai0ww0ww3wnn86xr68r7ljkjgnmycaanbw44l34hjqsxm6"))))
     (arguments
      (substitute-keyword-arguments (package-arguments python-protobuf-6)
        ((#:phases phases #~%standard-phases)
@@ -145,16 +155,16 @@ registered-method API) run correctly.")
 (define-public python-googleapis-common-protos-6
   (package
     (inherit python-googleapis-common-protos)
-    (version "1.70.0")
+    (version "1.76.0")
     (source
      (origin
        (method url-fetch)
        (uri (string-append
-             "https://files.pythonhosted.org/packages/39/24/"
-             "33db22342cf4a2ea27c9955e6713140fedd51e8b141b5ce5260897020f1a/"
+             "https://files.pythonhosted.org/packages/62/b6/"
+             "bc095b23a3e0d978e75c8c18cabe4c11f791837410670e4486f0d539bfba/"
              "googleapis_common_protos-" version ".tar.gz"))
        (sha256
-        (base32 "0mrjfp51f9vlwa1kz11dxam8m9lka7qzx57kz6a6aghmxbh486qf"))))
+        (base32 "0hl6xzaljivncvs1v1p4j8l1xk19f6k4rm5s9q1dvhnll520xnvi"))))
     (arguments
      (substitute-keyword-arguments (package-arguments python-googleapis-common-protos)
        ;; A namespace-package compat test is unrelated to our runtime use.
@@ -164,16 +174,16 @@ registered-method API) run correctly.")
 (define-public python-yandexcloud
   (package
     (name "python-yandexcloud")
-    (version "0.412.0")
+    (version "0.416.0")
     (source
      (origin
        (method url-fetch)
        (uri (string-append
-             "https://files.pythonhosted.org/packages/e0/03/"
-             "8627e7594fcd58ad123719dd3d217c72941e309e39b8c3c63c3e55c47535/"
+             "https://files.pythonhosted.org/packages/83/89/"
+             "45780a6264e2a1b86181d4910577cfc0e8bf3364fa8c1582518a54615994/"
              "yandexcloud-" version ".tar.gz"))
        (sha256
-        (base32 "04d4nbw2y5r7rrcmqbcvsfkr56ffxsdv1lrn18b1z47bw7himdzb"))))
+        (base32 "0771jp8nd7ja8w1b75sqvha7nkncsmz0m5h8ln03zdpr8yd3b935"))))
     (build-system pyproject-build-system)
     ;; No tests shipped in the sdist; the generated gRPC stubs are import-only.
     (arguments
