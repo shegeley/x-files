@@ -15,7 +15,8 @@
   #:use-module ((gnu packages python-web)
                 #:select (python-openai python-httpx python-requests
                                         python-fastapi python-uvicorn
-                                        python-websockets))
+                                        python-websockets
+                                        python-httptools python-urllib3))
   #:use-module ((gnu packages python-crypto)
                 #:select (python-certifi python-cryptography))
   #:use-module ((gnu packages python-xyz)
@@ -34,7 +35,11 @@
                                         python-pillow
                                         python-pillow-heif
                                         python-multipart
-                                        python-ptyprocess))
+                                        python-ptyprocess
+                                        python-watchfiles
+                                        python-concurrent-log-handler))
+  #:use-module ((gnu packages time)
+                #:select (python-tzdata))
   #:use-module ((gnu packages python-build)
                 #:select (python-packaging python-pathspec python-setuptools))
   #:use-module ((gnu packages python-xyz)
@@ -57,16 +62,16 @@
 (define-public hermes-agent
   (package
     (name "hermes-agent")
-    (version "0.21.4")
+    (version "2026.9.24")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
              (url "https://github.com/NousResearch/hermes-agent")
-             (commit (string-append "v2026.9.21"))))
+             (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0wm8pczg38vv9d8n0q9qxjgyi6ssj66gs1wlfs6dip9v76ag55yj"))
+        (base32 "1wfgjy7a8jpk90pmn5y5kn3girqms5x0av0lhw7y62c7dyh5m8yb"))
        (patches (map (lambda (name)
                        (search-path %load-path
                                     (string-append "x-files/packages/aux/"
@@ -188,7 +193,12 @@
                                                      python-starlette-hermes))))
                              python-uvicorn
                              python-multipart
-                             python-ptyprocess))
+                             python-ptyprocess
+                             python-concurrent-log-handler
+                             python-httptools
+                             python-tzdata
+                             python-urllib3
+                             python-watchfiles))
     (home-page "https://github.com/NousResearch/hermes-agent")
     (synopsis "Self-improving AI agent gateway (headless dashboard server)")
     (description
