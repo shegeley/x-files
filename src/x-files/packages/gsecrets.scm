@@ -16,17 +16,49 @@
                                                          python-zxcvbn-rs-py))
   #:use-module ((gnu packages python-xyz) #:select (python-validators))
   #:use-module ((gnu packages security-token) #:select (opensc python-yubico))
+  #:use-module ((gnu packages python-build) #:select (python-setuptools
+                                                       python-wheel))
+  #:use-module ((gnu packages python-web) #:select (python-requests))
   #:use-module (guix build-system meson)
+  #:use-module ((guix build-system pyproject) #:select (pyproject-build-system))
+  #:use-module ((guix download) #:select (url-fetch))
   #:use-module (guix gexp)
   #:use-module (guix git-download)
   #:use-module (guix packages))
 
+;; New in GSecrets 14.1: the password-audit feature checks breaches through
+;; pyhibp (Have I Been Pwned client).
+(define-public python-pyhibp
+  (package
+    (name "python-pyhibp")
+    (version "4.2.0")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append
+             "https://files.pythonhosted.org/packages/3a/4a/"
+             "2bebc8a6f3230b0b0c39aae4cd05eed23cdb9ccf5914e08277f443a66c4a/"
+             "pyhibp-" version ".tar.gz"))
+       (sha256
+        (base32 "1vb75hzlhsb6qn53np0vpd7pawspnkfyb0mdim1w6fn418z3hp42"))))
+    (build-system pyproject-build-system)
+    ;; Tests query the live HIBP API.
+    (arguments (list #:tests? #f))
+    (native-inputs (list python-setuptools python-wheel))
+    (propagated-inputs (list python-requests))
+    (home-page "https://gitlab.com/kitsunix/pyHIBP/pyHIBP")
+    (synopsis "Have I Been Pwned API client")
+    (description "Python client for the Have I Been Pwned breach and
+password-range APIs, used by GSecrets to check stored passwords against
+known breaches.")
+    (license license:agpl3+)))
+
 ;; Upstream (GNOME World / Secrets, aka "GSecrets") does not tag releases in
 ;; git; `meson.build' carries the released version number as plain data.
-;; Pin to the commit the "14.0" tag resolves to (tags are mutable refs; the
+;; Pin to the commit the "14.1" tag resolves to (tags are mutable refs; the
 ;; commit is not).
-(define %gsecrets-version "14.0")
-(define %gsecrets-commit "ef69d44d5b10e241a8208fbbee9f1ecd4dfd41a1")
+(define %gsecrets-version "14.1")
+(define %gsecrets-commit "ff241d11d91c9528eba8c132c3310b5253132f9a")
 
 (define gsecrets-source
   (origin
@@ -36,7 +68,7 @@
           (commit %gsecrets-commit)))
     (file-name (git-file-name "gsecrets" %gsecrets-version))
     (sha256
-     (base32 "0w2s3720hqwhmxaf94r3kaw4dwh23c3m8fiv6ysd4s28ff2wy3ms"))))
+     (base32 "0276gz4hmclqf44y4hn8yj5jgfh87n8myi72xyafvqd014qz32d9"))))
 
 (define-public gsecrets
   (package
@@ -61,9 +93,16 @@
           ;; binaries; add PYTHONPATH ourselves the same way komikku does.
           (add-after 'glib-or-gtk-wrap 'python-and-gi-wrap
             (lambda* (#:key outputs #:allow-other-keys)
-              (wrap-program (search-input-file outputs "bin/secrets")
-                `("GUIX_PYTHONPATH" = (,(getenv "GUIX_PYTHONPATH")))
-                `("GI_TYPELIB_PATH" = (,(getenv "GI_TYPELIB_PATH"))))))
+              ;; Since 14.1 the launcher no longer inserts its own module
+              ;; directory into sys.path, so prepend the output's
+              ;; site-packages to GUIX_PYTHONPATH explicitly.
+              (let ((site (string-append
+                           (car (find-files (string-append #$output "/lib")
+                                            "^python3\\." #:directories? #t))
+                           "/site-packages")))
+                (wrap-program (search-input-file outputs "bin/secrets")
+                  `("GUIX_PYTHONPATH" = (,site ,(getenv "GUIX_PYTHONPATH")))
+                  `("GI_TYPELIB_PATH" = (,(getenv "GI_TYPELIB_PATH")))))))
           ;; `const.py' hardcodes PKCS11_LIB as $prefix/lib/opensc-pkcs11.so
           ;; for the hardware-key unlock provider, which never exists inside
           ;; this package's own output.  Point it at the real opensc module
@@ -96,6 +135,7 @@
            python-pykcs11
            python-pykeepass
            python-pyotp
+           python-pyhibp
            python-validators
            python-yubico
            python-zxcvbn-rs-py))
