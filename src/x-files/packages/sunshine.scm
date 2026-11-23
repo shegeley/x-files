@@ -28,6 +28,7 @@
   #:use-module ((gnu packages linux)       #:select (eudev libcap numactl pipewire))
   #:use-module ((gnu packages pkg-config)  #:select (pkg-config))
   #:use-module ((gnu packages pulseaudio)  #:select (pulseaudio))
+  #:use-module ((gnu packages qt)          #:select (qtbase qtsvg))
   #:use-module ((gnu packages python)      #:select (python))
   #:use-module ((gnu packages python-xyz)  #:select (python-jinja2))
   #:use-module ((gnu packages python-build) #:select (python-setuptools))
@@ -51,17 +52,17 @@
 ;; sandbox, so we fetch that same prebuilt artifact ourselves and hand it to cmake
 ;; via -DFFMPEG_PREPARED_BINARIES.  The `build-deps' release tag is the one the
 ;; Sunshine tag pins as its `third-party/build-deps' submodule commit
-;; (fce763b -> v2026.516.30821).
+;; (a1fe284 -> v2026.910.121303).
 (define sunshine-ffmpeg
   (package
     (name "sunshine-ffmpeg-prebuilt")
-    (version "2026.516.30821")
+    (version "2026.910.121303")
     (source (origin
               (method url-fetch)
               (uri (string-append "https://github.com/LizardByte/build-deps/releases/download/v"
                                   version "/Linux-x86_64-ffmpeg.tar.gz"))
               (file-name (string-append "sunshine-ffmpeg-" version ".tar.gz"))
-              (sha256 (base32 "1v667cf34scrkh1gkzhvkhx8qdsq796npqiszzlfyyw6qby1j8y3"))))
+              (sha256 (base32 "0p1qbgvh67mbyq2laal89r4w37dwbk0xzf9i7q1yc0adcyxjnva9"))))
     (build-system copy-build-system)
     (arguments
      ;; Prebuilt static archives + headers: do not strip or patch, just relocate
@@ -74,6 +75,18 @@
 SvtAv1 and the coded-bitstream library) that Sunshine links against since v2026.
 Provided here so the Guix build does not have to download it at configure time.")
     (license license:gpl2+)))
+
+;; The unvendored FFmpeg tree must also carry the ffnvcodec headers:
+;; Sunshine's nv_codec_headers.cmake only falls back to a network CPM
+;; fetch when FFMPEG_PREPARED_BINARIES/include/ffnvcodec/nvEncodeAPI.h is
+;; absent.  Same tag the vendored build-deps bundle pins (n13.1.15.0).
+(define nv-codec-headers
+  (origin
+    (method url-fetch)
+    (uri "https://github.com/FFmpeg/nv-codec-headers/archive/refs/tags/n13.1.15.0.tar.gz")
+    (file-name "nv-codec-headers.tar.gz")
+    (sha256
+     (base32 "1xzazcv3b6dn3n2s3bchvg5nl5y249izdx9hpsj5mf9qs1sbqm92"))))
 
 ;; ---------------------------------------------------------------------------
 ;; Unvendored FFmpeg: build FFmpeg + libcbs from Guix's own FFmpeg source
@@ -193,7 +206,14 @@ Provided here so the Guix build does not have to download it at configure time."
                    (when (file-exists? (string-append "libavutil/x86/" h))
                      (install-file (string-append "libavutil/x86/" h)
                                    (string-append inc "/libavutil/x86"))))
-                 '("asm.h" "intmath.h"))))))))
+                 '("asm.h" "intmath.h"))
+                ;; ffnvcodec headers so Sunshine skips its CPM network fetch.
+                (mkdir-p "/tmp/nvhdr")
+                (invoke "tar" "-xzf"
+                        (assoc-ref inputs "nv-codec-headers.tar.gz")
+                        "-C" "/tmp/nvhdr" "--strip-components=1")
+                (copy-recursively "/tmp/nvhdr/include/ffnvcodec"
+                                  (string-append inc "/ffnvcodec"))))))))
     ;; Link x264/x265/SVT-AV1 dynamically from Guix (their static builds don't
     ;; export their public API cleanly).  libav*.a keeps undefined refs to these
     ;; that Sunshine resolves against the shared libs at its final link.
@@ -203,7 +223,8 @@ Provided here so the Guix build does not have to download it at configure time."
            svt-av1-3
            libva
            vulkan-loader
-           vulkan-headers))
+           vulkan-headers
+           nv-codec-headers))
     (native-inputs
      (list pkg-config nasm))
     (home-page "https://www.ffmpeg.org/")
@@ -214,7 +235,7 @@ library that Sunshine links against.  This is the unvendored counterpart of the
 prebuilt @code{sunshine-ffmpeg-prebuilt}, sourced entirely from Guix packages.")
     (license license:gpl2+)))
 
-(define %sunshine-version "2026.516.143833")
+(define %sunshine-version "2026.914.233613")
 
 ;; Both public variants share everything except which package supplies the
 ;; FFMPEG_PREPARED_BINARIES tree.  `shared-codecs' is non-empty for the
@@ -231,7 +252,7 @@ prebuilt @code{sunshine-ffmpeg-prebuilt}, sourced entirely from Guix packages.")
                     (commit (string-append "v" %sunshine-version))
                     (recursive? #t)))
               (sha256
-               (base32 "1b87qnwmwycz5w9avg85jiwi346fk4yx6y6nfpwaqimm4lxs2ayz"))))
+               (base32 "1nscxl03yfp1p7ss7k3l04aagjh4mhkwbc3kvsc4izfppg0fr9hy"))))
     (build-system cmake-build-system)
     (arguments
      (list #:tests? #f
@@ -334,6 +355,9 @@ prebuilt @code{sunshine-ffmpeg-prebuilt}, sourced entirely from Guix packages.")
       libnotify
       numactl
       opus
+      ;; The tray submodule gained a Qt6 (Widgets/Svg) UI in v2026.9.
+      qtbase
+      qtsvg
       ;; Wayland screencast (XDG desktop portal / KWin ScreenCast) since v2026.
       pipewire
       pulseaudio
@@ -379,7 +403,7 @@ prebuilt @code{sunshine-ffmpeg-prebuilt}, sourced entirely from Guix packages.")
                                %sunshine-version "/sunshine-" %sunshine-version
                                "-1-x86_64.pkg.tar.zst"))
            (file-name (string-append "sunshine-web-ui-" %sunshine-version ".pkg.tar.zst"))
-           (sha256 (base32 "16ajzidb4z2pnjx5c2dybbr5pk9r5kbqa6q0www1zy3rn37kjrb7"))))))
+           (sha256 (base32 "11xsrc55p44k6q5wk2nfd9fhvvs3d6symbj0iw1r69ish96qrsqp"))))))
     (home-page "https://app.lizardbyte.dev/Sunshine/")
     (synopsis "Self-hosted game stream host for Moonlight")
     (description "Sunshine is a self-hosted game stream host for Moonlight. Offering low latency, cloud gaming server capabilities with support for AMD, Intel, and Nvidia GPUs for hardware encoding. Software encoding is also available.")
