@@ -1,6 +1,79 @@
 (channel-news
  (version 0)
  (entry
+  (commit "36369af")
+  (title (en "Major bumps, hermes, and closure regenerations")
+         (ru "Мажорные обновления, hermes и регенерация замыканий"))
+  (body
+   (en "Major version bumps: @code{stalwart} 0.16.27 → 1.1.1 (its VM test
+passes unchanged), @code{prismlauncher} 9.2 → 11.1.1 (new cmark, gamemode,
+libarchive, qrencode and tomlplusplus dependencies; GCC 14's false-positive
+@code{-Warray-bounds} on Qt 6.9 downgraded from error), @code{python-anthropic}
+0.87.0 → 2.12.0 (now httpx2-based; note hermes's own extra still pins 0.87.0,
+so verify the anthropic backend with a live key), and @code{hermes-agent}
+0.21.4 (v2026.9.21) → 2026.9.24 with five new core dependencies; its test
+suite passes and the @code{agent-client-protocol} 0.9.0 pin is still required
+upstream.  The google-analytics stack moved together: @code{analytics-mcp}
+1.1.0 on @code{python-mcp-2}, @code{google-adk} 2.15.0, @code{google-genai}
+2.34.0 (3.x is blocked by adk's <3 cap), analytics-data 0.23.3 / admin 0.30.2,
+opentelemetry 1.45.2/0.66b2, and @code{python-starlette-hermes} 1.10.0.
+@code{python-protobuf-6-pep420} 6.33.6 (lockstep with guix-ai-cloud) cleared
+the gencode floor, unblocking @code{googleapis-common-protos} 1.76.0,
+@code{grpcio-next}/@code{grpcio-status-next} 1.85.3 and @code{yandexcloud}
+0.416.0.
+
+Closure regenerations: @code{tramp-rpc-server}/@code{emacs-tramp-rpc} 0.3.0 →
+0.16.0 (crate table rebuilt from the v0.16.0 Cargo.lock; new
+@code{emacs-msgpack} dependency packaged from xuchunyang/msgpack.el; server
+tests disabled because they spawn /bin/sh, absent in the sandbox),
+@code{vagrant} 2.3.7 → 2.4.9 (gemspec relaxations rewritten for the
+s.add_dependency syntax; excon's test harness dropped because puma's gemspec
+shells out to git), @code{kadr} 0.4.4 → 0.8.1 (vendor FOD regenerated; the
+locked Electron 42.4.0 headers are pre-seeded into node-gyp's devDir with the
+installVersion marker because sandbox fetches abort; the app now ships its
+full production node_modules), and @code{sunshine} 2026.516.143833 →
+2026.914.233613 (build-deps v2026.910.121303 bundle, Qt6 tray, ffnvcodec
+n13.1.15.0 headers in the unvendored tree).
+
+Still deferred: @code{newsflash} 6.0.2 (its documented blockers remain:
+clapper/libmicrodns are unpackaged and Guix's rustc is below the MSRV) and
+@code{google-genai} 3.x (adk caps it at <3).")
+   (ru "Мажорные обновления: @code{stalwart} 0.16.27 → 1.1.1 (VM-тест
+проходит без изменений), @code{prismlauncher} 9.2 → 11.1.1 (новые
+зависимости cmark, gamemode, libarchive, qrencode, tomlplusplus;
+ложноположительный @code{-Warray-bounds} GCC 14 на Qt 6.9 понижен с ошибки
+до предупреждения), @code{python-anthropic} 0.87.0 → 2.12.0 (теперь на
+httpx2; внимание: extra самого hermes всё ещё пинит 0.87.0 --- проверьте
+anthropic-бэкенд с живым ключом), и @code{hermes-agent} 0.21.4 (v2026.9.21)
+→ 2026.9.24 с пятью новыми core-зависимостями; набор тестов проходит, пин
+@code{agent-client-protocol} 0.9.0 по-прежнему требуется upstream.  Стек
+google-analytics обновлён вместе: @code{analytics-mcp} 1.1.0 на
+@code{python-mcp-2}, @code{google-adk} 2.15.0, @code{google-genai} 2.34.0
+(3.x блокируется ограничением adk <3), analytics-data 0.23.3 / admin
+0.30.2, opentelemetry 1.45.2/0.66b2 и @code{python-starlette-hermes} 1.10.0.
+@code{python-protobuf-6-pep420} 6.33.6 (синхронно с guix-ai-cloud) снял
+пол gencode и разблокировал @code{googleapis-common-protos} 1.76.0,
+@code{grpcio-next}/@code{grpcio-status-next} 1.85.3 и @code{yandexcloud}
+0.416.0.
+
+Регенерация замыканий: @code{tramp-rpc-server}/@code{emacs-tramp-rpc}
+0.3.0 → 0.16.0 (таблица крейтов пересобрана из Cargo.lock v0.16.0;
+упакована новая зависимость @code{emacs-msgpack} из xuchunyang/msgpack.el;
+тесты сервера отключены --- они запускают /bin/sh, отсутствующий в
+песочнице), @code{vagrant} 2.3.7 → 2.4.9 (ослабления gemspec переписаны под
+синтаксис s.add_dependency; тестовый harness excon убран, так как gemspec
+puma вызывает git), @code{kadr} 0.4.4 → 0.8.1 (vendor FOD пересобран;
+заголовки Electron 42.4.0 из lockfile заранее подкладываются в devDir node-gyp
+с маркером installVersion, потому что сетевые загрузки в песочнице
+срываются; приложение теперь несёт полный production node_modules), и
+@code{sunshine} 2026.516.143833 → 2026.914.233613 (бандл build-deps
+v2026.910.121303, Qt6-трей, заголовки ffnvcodec n13.1.15.0 в unvendored
+дереве).
+
+По-прежнему отложено: @code{newsflash} 6.0.2 (документированные блокеры
+остаются: clapper/libmicrodns не упакованы, rustc в Guix ниже MSRV) и
+@code{google-genai} 3.x (adk ограничивает <3).")))
+ (entry
   (commit "09de3fc")
   (title (en "November 2026 package refresh")
          (ru "Обновление пакетов, ноябрь 2026"))
