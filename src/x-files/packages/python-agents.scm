@@ -25,7 +25,7 @@
                                           python-opentelemetry-api
                                           python-uvicorn))
   #:use-module ((gnu packages python-xyz)
-                #:select (python-anyio python-distro
+                #:select (python-anyio
                                        python-docstring-parser
                                        python-sniffio
                                        python-idna
@@ -55,13 +55,13 @@
 (define-public python-anthropic
   (package
     (name "python-anthropic")
-    (version "0.87.0")
+    (version "2.12.0")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "anthropic" version))
        (sha256
-        (base32 "1l02cwznbd2va8lh65y58n6pjfnhr2wyz5bgm3dc1lydacvyz3q9"))))
+        (base32 "0wvigb6ccwz7z0jv0i1fml0rkbqiir5pcg2zzpsvlsyd1cjns7jp"))))
     (build-system pyproject-build-system)
     ;; Cloud-transport tests require additional provider SDKs.  Keep the
     ;; installed import/requirements check; Hermes tests client construction.
@@ -69,11 +69,12 @@
      (list
       #:tests? #f))
     (native-inputs (list python-hatchling python-hatch-fancy-pypi-readme))
+    ;; 2.x moved from httpx to httpx2 and added an opentelemetry-api dep.
     (propagated-inputs (list python-anyio
-                             python-distro
                              python-docstring-parser
-                             python-httpx
+                             python-httpx2
                              python-jiter
+                             python-opentelemetry-api
                              python-pydantic
                              python-sniffio
                              python-typing-extensions))
@@ -171,13 +172,13 @@ Agent Client Protocol, including typed messages and stdio transport.")
   (package
     (inherit python-starlette)
     (name "python-starlette-hermes")
-    (version "1.9.0")
+    (version "1.10.0")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "starlette" version))
        (sha256
-        (base32 "06239hfikpygjq9ms99gb5g8kvqn11278nb0rqshx1zd8vi1v4rx"))))
+        (base32 "16szd3h7j1531wgchfgidkwngj8zkg3ms8zp6hkm5qy1sjc90fdq"))))
     (arguments
      (list
       #:tests? #f))
