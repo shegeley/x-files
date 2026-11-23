@@ -10,6 +10,7 @@
                                                    emacs-org-ql
                                                    emacs-tramp))
   #:use-module ((gnu packages admin) #:select (ansible-core))
+  #:use-module ((gnu packages bash) #:select (bash-minimal))
   #:use-module ((gnu packages tree-sitter) #:select (tree-sitter-prisma))
   #:use-module (gnu packages))
 
@@ -133,10 +134,37 @@ opening an encrypted file it decrypts the buffer with the
 a secret never touches disk.")
       (license license:gpl3+))))
 
+;; MessagePack serialization for Emacs (xuchunyang/msgpack.el, the MELPA
+;; "msgpack" package); needed by emacs-tramp-rpc >= 0.16 for its binary
+;; JSON-RPC framing.  Not in Guix proper.
+(define-public emacs-msgpack
+  (let ((commit "5353a7b2da854c843cbec4536996242001f63471")
+        (revision "0"))
+    (package
+      (name "emacs-msgpack")
+      (version (git-version "0.1.1" revision commit))
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+               (url "https://github.com/xuchunyang/msgpack.el")
+               (commit commit)))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "08pr8ijvfpnzx4bxbj8cjmibk2mlx0ksjwm3dv3lzp3i6cg5mhsw"))))
+      (build-system emacs-build-system)
+      (arguments (list #:tests? #f))
+      (home-page "https://github.com/xuchunyang/msgpack.el")
+      (synopsis "MessagePack serialization for Emacs Lisp")
+      (description "This package implements the MessagePack binary
+serialization format in Emacs Lisp, providing @code{msgpack-pack} and
+@code{msgpack-unpack} along with binary object helpers.")
+      (license license:gpl3+))))
+
 (define-public emacs-tramp-rpc
   (package
     (name "emacs-tramp-rpc")
-    (version "0.3.0")
+    (version "0.16.0")
     (source
      (origin
        (method git-fetch)
@@ -145,9 +173,12 @@ a secret never touches disk.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0yiwa7hsc8anj1l6902ycwmcxjwkl4crrn7h84797m2dbrh524gm"))))
+        (base32 "06dwikwmw4fzzf6lnfyj6n0cd8ql20swvpdbbvf4zp2fi6vg8rlj"))))
     (build-system emacs-build-system)
-    (propagated-inputs (list emacs-tramp))
+    (propagated-inputs (list emacs-tramp emacs-msgpack))
+    ;; 0.16's elisp references /bin/sh (eglot raw-mode wrapper, process
+    ;; transport); patch-el-files resolves it against this input.
+    (inputs (list bash-minimal))
     (arguments
      (list
       #:emacs emacs
@@ -175,7 +206,18 @@ a secret never touches disk.")
             ;; with `find-files' so the phase works from either cwd.
             (lambda _
               (for-each (lambda (f) (substitute* f ((";;;###autoload") "")))
-                        (find-files "." "(^|/)tramp-rpc\\.el$")))))))
+                        (find-files "." "(^|/)tramp-rpc\\.el$"))))
+          (add-before 'patch-el-files 'patch-bin-sh
+            ;; 0.16 references /bin/sh in code AND in docstrings as
+            ;; \"/bin/sh\"; the standard patch-el-files regex captures the
+            ;; trailing escape backslash and fails to resolve "bin/sh\".
+            ;; Rewrite the quoted path (matches inside the escaped form too,
+            ;; leaving the docstring escapes intact) to the store bash.
+            (lambda* (#:key inputs #:allow-other-keys)
+              (let ((sh (string-append (assoc-ref inputs "bash-minimal")
+                                       "/bin/sh")))
+                (substitute* (find-files "." "\\.el$")
+                  (("/bin/sh") sh))))))))
     (home-page "https://github.com/ArthurHeymans/emacs-tramp-rpc")
     (synopsis "High-performance TRAMP frontend using JSON-RPC")
     (description

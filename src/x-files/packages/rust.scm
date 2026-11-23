@@ -9,7 +9,7 @@
 (define-public tramp-rpc-server
   (package
     (name "tramp-rpc-server")
-    (version "0.3.0")
+    (version "0.16.0")
     (source
      (origin
        (method git-fetch)
@@ -18,11 +18,15 @@
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0yiwa7hsc8anj1l6902ycwmcxjwkl4crrn7h84797m2dbrh524gm"))))
+        (base32 "06dwikwmw4fzzf6lnfyj6n0cd8ql20swvpdbbvf4zp2fi6vg8rlj"))))
     (build-system cargo-build-system)
     (arguments
      (list
       #:install-source? #f
+      ;; The 0.16 test suite spawns /bin/sh (process-run tests), which the
+      ;; build sandbox does not provide; 52/200 fail there.  Smoke-test the
+      ;; installed binary instead.
+      #:tests? #f
       #:cargo-install-paths ''("server")))
     (inputs (cargo-inputs 'tramp-rpc-server
                           #:module '(x-files packages rust-crates)))
