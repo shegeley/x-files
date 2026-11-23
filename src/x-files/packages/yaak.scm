@@ -35,14 +35,14 @@
 (define-public yaak
   (package
     (name "yaak")
-    (version "2026.9.0")
+    (version "2026.9.1")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://github.com/mountain-loop/yaak/releases/download/v"
                            version "/yaak_" version "_amd64.deb"))
        (sha256
-        (base32 "08b8nmwz58jihjh5qa4w5y2bs90x70fglj5k2cyhg5mci7ig6a7s"))))
+        (base32 "0pnibkgs09j0l3bs6nlswhj7a2l1qx95rcyxv540mggmyjg04zfn"))))
     (build-system binary-build-system)
     (arguments
      (list
