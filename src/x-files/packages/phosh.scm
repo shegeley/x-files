@@ -102,12 +102,12 @@
                     (("PACKAGE_PREFIX \"/lib/polkit-1/polkit-agent-helper-1\"")
                      "\"/run/setuid-programs/polkit-agent-helper-1\""))))))))
 
-;; gmobile 0.7.4 — needed by phoc (requires >= 0.6.0)
+;; gmobile 0.7.5 — needed by phoc (requires >= 0.6.0)
 (define-public gmobile-next
   (package
     (inherit gmobile)
     (name "gmobile-next")
-    (version "0.7.4")
+    (version "0.7.5")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -116,16 +116,16 @@
               (file-name (git-file-name "gmobile" version))
               (sha256
                (base32
-                "1cya0aad763v07ss1qx7g5fnqmnxznhrnw4arr1956kxa00qf68c"))))
+                "1rwlpb1pcir7cc8xzg2xchwsf5yw4zxmrb98pjw6lsnppdzd4m09"))))
     (native-inputs
      (list `(,glib "bin") gobject-introspection pkg-config vala))))
 
-;; feedbackd 0.8.10 — needed by phosh (requires libfeedback >= 0.7.0)
+;; feedbackd 0.8.11 — needed by phosh (requires libfeedback >= 0.7.0)
 (define-public feedbackd-next
   (package
     (inherit feedbackd)
     (name "feedbackd-next")
-    (version "0.8.10")
+    (version "0.8.11")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -134,7 +134,7 @@
               (file-name (git-file-name "feedbackd" version))
               (sha256
                (base32
-                "1fvcn4vvc9pw7n6fxhjydsix6dpnccc1wlj85vi2sz5yg1wddwiy"))
+                "1cnxycjbwpr75r1cmjwp5qcl2s53kvvahy3mlnkdfb8gi6p8589g"))
               (snippet
                #~(begin
                    (use-modules (guix build utils))
