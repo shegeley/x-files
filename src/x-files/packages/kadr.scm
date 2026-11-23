@@ -8,6 +8,7 @@
   #:use-module ((guix git-download)            #:select (git-fetch
                                                          git-reference
                                                          git-file-name))
+  #:use-module ((guix download)                #:select (url-fetch))
   #:use-module ((guix build-system gnu)        #:select (gnu-build-system))
   #:use-module ((gnu packages)                 #:select (specification->package))
   #:use-module ((gnu packages node)            #:select (node))
@@ -22,7 +23,7 @@
 ;; (x-files packages postman)/dconf.
 (define %kadr-guile-ini-extensions (list guile-ini guile-smc guile-lib))
 
-(define %kadr-version "0.4.4")
+(define %kadr-version "0.8.1")
 
 (define kadr-source
   (origin
@@ -32,7 +33,17 @@
           (commit (string-append "v" %kadr-version))))
     (file-name (git-file-name "kadr" %kadr-version))
     (sha256
-     (base32 "0nhmcp6fddxvdp3fyfdg065jasaslkd1nfqpzkmhgzcv41zlqj2q"))))
+     (base32 "1mn7n41k05vmfqfz7knn5j2pl6yn7b57g878kf74xpmmpw7nzwmq"))))
+
+;; Electron headers for the exact version pinned in kadr's package-lock.json
+;; (42.4.0), fetched from the npmmirror CDN and pre-seeded into node-gyp's
+;; devDir by the vendor FOD so electron-rebuild never hits the network.
+(define kadr-electron-headers
+  (origin
+    (method url-fetch)
+    (uri "https://npmmirror.com/mirrors/electron/v42.4.0/node-v42.4.0-headers.tar.gz")
+    (sha256
+     (base32 "1fn0paz3ybdl131b4ilvl1rcwliw8nibvgi93bgas3nlz1bgqzbm"))))
 
 ;; kadr ships no prebuilt release -- npm/Vite/Electron source only -- and
 ;; its own "postinstall": "electron-rebuild -f -w node-pty" recompiles
@@ -59,6 +70,8 @@
                                 #$(specification->package "binutils") "/bin:"
                                 #$(specification->package "make") "/bin:"
                                 #$(specification->package "bash-minimal") "/bin:"
+                                #$(specification->package "gzip") "/bin:"
+                                #$(specification->package "tar") "/bin:"
                                 #$(specification->package "git-minimal") "/bin"))
          ;; node-pty's native addon does low-level pty/termios work that
          ;; needs kernel uapi headers (linux/types.h &c.), which glibc does
@@ -77,6 +90,10 @@
          ;; the target ABI version) is needed, and that is written
          ;; regardless of this flag.
          (setenv "ELECTRON_SKIP_BINARY_DOWNLOAD" "1")
+         ;; node-gyp's undici fetch of the Electron headers from
+         ;; artifacts.electronjs.org aborts in the sandbox; the headers
+         ;; are pre-seeded into ~/.electron-gyp below instead.
+         (setenv "ELECTRON_MIRROR" "https://npmmirror.com/mirrors/electron/")
          (copy-recursively #$kadr-source "source")
          (for-each make-file-writable (find-files "source"))
          (chdir "source")
@@ -104,6 +121,21 @@
                    (find-files "node_modules"
                                (lambda (file stat)
                                  (string-contains file "/.bin/"))))
+         ;; electron-rebuild's node-gyp insists on downloading the Electron
+         ;; headers from artifacts.electronjs.org, whose fetch aborts in
+         ;; the sandbox (undici "TypeError: terminated"); npm 11 also
+         ;; ignores npm_config_disturl.  Pre-seed node-gyp's devDir
+         ;; (~/.electron-gyp, HOME is /tmp) with the exact locked version's
+         ;; headers so no download is attempted.
+         (mkdir-p "/tmp/.electron-gyp/42.4.0")
+         (invoke (string-append #$(specification->package "tar") "/bin/tar")
+                 "-xzf" #$kadr-electron-headers
+                 "-C" "/tmp/.electron-gyp/42.4.0" "--strip-components=1")
+         ;; node-gyp 12 only trusts a pre-existing devDir when its
+         ;; installVersion marker matches (node-gyp 12.4.0 ships 11);
+         ;; without it the headers are re-downloaded anyway.
+         (call-with-output-file "/tmp/.electron-gyp/42.4.0/installVersion"
+           (lambda (port) (display "11" port)))
          (invoke "node_modules/.bin/electron-rebuild" "-f" "-w" "node-pty")
          ;; node-gyp's intermediate build/ tree (Makefiles, config.gypi,
          ;; .o/.d files) embeds this derivation's absolute build directory
@@ -127,7 +159,7 @@
                                #:directories? #t))
          (copy-recursively "node_modules" #$output)))
    #:options (list #:hash-algo 'sha256
-                   #:hash (base32 "0nkpqqns51pwnkadr9fjks49avbb7hln1pjm125zyah07iijjb5v")
+                   #:hash (base32 "149bl7qih0acw13k1absb52ygja0njxwiq3awh5d3hhgivxn98g2")
                    #:recursive? #t)))
 
 ;; Chromium's own sandbox setup fails under Guix (no setuid chrome-sandbox
@@ -202,6 +234,14 @@ exec env \\
             (lambda _
               (setenv "PATH" (string-append #$node "/bin:" (getenv "PATH")))
               (invoke "node_modules/.bin/electron-vite" "build")))
+          (add-after 'build 'prune-dev-dependencies
+            ;; electron-vite externalizes every package.json dependency in
+            ;; the main-process bundle, so the app needs the whole
+            ;; production node_modules at runtime (0.8.1 added fflate &c
+            ;; beyond 0.4.4's node-pty).  Drop devDependencies offline.
+            (lambda _
+              (setenv "PATH" (string-append #$node "/bin:" (getenv "PATH")))
+              (invoke "npm" "prune" "--production" "--no-audit" "--no-fund")))
           (replace 'install
             (lambda _
               (use-modules (ini))
@@ -214,8 +254,8 @@ exec env \\
                 (copy-recursively "electron" (string-append app "/electron"))
                 (copy-recursively "scripts" (string-append app "/scripts"))
                 (mkdir-p (string-append app "/node_modules"))
-                (copy-recursively "node_modules/node-pty"
-                                  (string-append app "/node_modules/node-pty"))
+                (copy-recursively "node_modules"
+                                  (string-append app "/node_modules"))
                 (copy-file "package.json" (string-append app "/package.json"))
 
                 (mkdir-p bin)
