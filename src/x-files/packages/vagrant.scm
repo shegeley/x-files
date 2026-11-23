@@ -1,6 +1,7 @@
 (define-module (x-files packages vagrant)
   #:use-module (guix packages)
   #:use-module (guix gexp)
+  #:use-module (guix git-download)
   #:use-module (guix utils)
   #:use-module ((gnu packages virtualization) #:prefix upstream:)
   #:use-module ((gnu packages ruby-xyz) #:prefix ruby-xyz:))
@@ -71,12 +72,49 @@
        (replace "ruby-googleapis-common-protos-types"
          ruby-googleapis-common-protos-types)))))
 
-;; vagrant pins childprocess to "~> 4.1.0" in vagrant.gemspec (the channel
-;; has 5.1.0), and separately propagates the same broken
-;; googleapis-common-protos-types/grpc as above.
+;; vagrant 2.4.9 needs ruby-vagrant-cloud >= 3.1.2; the channel's 3.1.3
+;; propagates ruby-excon, whose test harness builds ruby-puma 7.2.0 -- and
+;; puma's gemspec shells out to git, which the build sandbox lacks.  With
+;; tests off, drop the harness from excon and skip excon/vagrant-cloud
+;; tests (they need live network services).
+(define ruby-excon-no-tests
+  (package
+    (inherit ruby-xyz:ruby-excon)
+    (arguments (list #:tests? #f))
+    ;; With tests off the whole test harness is dead weight -- and
+    ;; ruby-puma 7.2.0's gemspec shells out to git, which the sandbox
+    ;; lacks, so it cannot even build.  Drop the harness entirely.
+    (native-inputs
+     (modify-inputs (package-native-inputs ruby-xyz:ruby-excon)
+       (delete "ruby-puma" "ruby-rspec" "ruby-shindo" "ruby-sinatra"
+               "ruby-webrick" "ruby-activesupport" "ruby-eventmachine"
+               "ruby-open4")))))
+
+(define ruby-vagrant-cloud-fixed
+  (package
+    (inherit ruby-xyz:ruby-vagrant-cloud)
+    (arguments (list #:tests? #f))
+    (propagated-inputs
+     (modify-inputs (package-propagated-inputs ruby-xyz:ruby-vagrant-cloud)
+       (replace "ruby-excon" ruby-excon-no-tests)))))
+
+;; vagrant 2.4.9 (Guix proper still carries 2.3.7): the gemspec switched to
+;; s.add_dependency syntax, dropped rgl and the direct grpc/protobuf deps,
+;; and pins childprocess ~> 5.1 (which the channel now provides).  Relax the
+;; remaining drifted pins (vagrant_cloud, rexml) and the Windows-only gems.
 (define-public vagrant
   (package
     (inherit upstream:vagrant)
+    (version "2.4.9")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/hashicorp/vagrant")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name "vagrant" version))
+       (sha256
+        (base32 "1xhhmcknr9hq61pp34gcdys31f001akbhm56wpgv7r688li09jzi"))))
     (arguments
      (substitute-keyword-arguments (package-arguments upstream:vagrant)
        ((#:phases phases)
@@ -85,16 +123,11 @@
               (lambda _
                 (substitute* "vagrant.gemspec"
                   (("s\\.required_ruby_version ") "# s.required_ruby_version ")
-                  (("dependency \"rgl\", \"~> 0.5.10\"")
-                   "dependency \"rgl\"")
-                  (("dependency \"vagrant_cloud\", \"~> 3.0.5\"")
-                   "dependency \"vagrant_cloud\"")
-                  (("dependency \"rexml\", .*")
-                   "dependency \"rexml\"\n")
-                  (("dependency \"childprocess\", \"~> 4.1.0\"")
-                   "dependency \"childprocess\"")
-                  ((".*dependency \"(wdm|winrm(|-elevated|-fs))\".*") "")
-                  ((".*dependency \"rb-kqueue\".*") "")
+                  (("s.add_dependency \"vagrant_cloud\", \"~> 3.1.2\"")
+                   "s.add_dependency \"vagrant_cloud\"")
+                  (("s.add_dependency \"rexml\", \"~> 3.2\"")
+                   "s.add_dependency \"rexml\"")
+                  ((".*s.add_dependency \"(wdm|winrm(|-elevated|-fs)|rb-kqueue)\".*") "")
                   (("^  gitignore_path = " line)
                    (string-append
                     "all_files.reject! { |file| file.match?(\"vagrant-.*\\.gem\") }\n"
@@ -103,7 +136,8 @@
      (modify-inputs (package-propagated-inputs upstream:vagrant)
        (replace "ruby-googleapis-common-protos-types"
          ruby-googleapis-common-protos-types)
-       (replace "ruby-grpc" ruby-grpc)))))
+       (replace "ruby-grpc" ruby-grpc)
+       (replace "ruby-vagrant-cloud" ruby-vagrant-cloud-fixed)))))
 
 ;; vagrant-libvirt depends on `vagrant' as a plain input; rewire it to the
 ;; fixed package above instead of upstream's broken one.
