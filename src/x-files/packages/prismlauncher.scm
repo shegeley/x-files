@@ -7,6 +7,12 @@
   #:use-module (gnu packages gl)
   #:use-module (gnu packages java)
   #:use-module (gnu packages kde-frameworks)
+  #:use-module ((gnu packages aidc) #:select (qrencode))
+  #:use-module ((gnu packages backup) #:select (libarchive))
+  #:use-module ((gnu packages cpp) #:select (tomlplusplus))
+  #:use-module ((gnu packages linux) #:select (gamemode))
+  #:use-module ((gnu packages markup) #:select (cmark))
+  #:use-module ((gnu packages pkg-config) #:select (pkg-config))
   #:use-module (gnu packages bash)
   #:use-module (guix packages)
   #:use-module (guix gexp)
@@ -22,7 +28,7 @@
 (define-public prismlauncher
   (package
     (name "prismlauncher")
-    (version "9.2")
+    (version "11.1.1")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -32,10 +38,15 @@
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "16ra1cb8rc00cd2si3k7qmw8db3g0pf6n15aar60dh7kp9ig8jwb"))))
+                "1dm1fdb2z6jyb04ml2jxdqgaxr14a6a4i41r89fdpg22ngx12kkk"))))
     (build-system cmake-build-system)
     (arguments
-     `(#:phases
+     `(#:configure-flags
+       ;; GCC 14 emits false-positive -Warray-bounds diagnostics in Qt 6.9's
+       ;; QVariant rvalue casts (qvariant.h std::exchange inlining); upstream
+       ;; builds with -Werror, so downgrade just these to warnings.
+       (list "-DCMAKE_CXX_FLAGS=-Wno-error=array-bounds -Wno-error=stringop-overread")
+       #:phases
        (modify-phases %standard-phases
          (add-after 'install 'patch-paths
            (lambda* (#:key inputs outputs #:allow-other-keys)
@@ -60,8 +71,13 @@
                            '("libx11" "libxext" "libxcursor"
                              "libxrandr" "libxxf86vm" "pulseaudio" "mesa")))))
                #t))))))
-    (native-inputs (list extra-cmake-modules))
+    (native-inputs (list extra-cmake-modules pkg-config))
     (inputs (list bash-minimal ; for wrap-program
+                  cmark                  ;Markdown rendering, new in 11.x
+                  gamemode               ;gamemode client library, new in 11.x
+                  libarchive             ;archive handling, new in 11.x
+                  qrencode               ;QR code rendering, new in 11.x
+                  tomlplusplus           ;TOML config parsing, new in 11.x
                   zlib
                   qtbase
                   qt5compat
