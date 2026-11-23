@@ -1,6 +1,60 @@
 (channel-news
  (version 0)
  (entry
+  (commit "09de3fc")
+  (title (en "November 2026 package refresh")
+         (ru "Обновление пакетов, ноябрь 2026"))
+  (body
+   (en "Upgraded: @code{etcd} 3.7.4 (versioned binding renamed to
+@code{etcd-3.7.4}; the generic @code{etcd} binding remains), @code{go2rtc}
+1.9.15, @code{officecli} 1.0.163, @code{penguin-mail} 1.0.12, @code{yaak}
+2026.9.1, @code{python-httpx2}/@code{python-httpcore2} 2.16.2,
+@code{gmobile-next} 0.7.5, @code{feedbackd-next} 0.8.11,
+@code{yandex-tracker-mcp} 0.10.0, and @code{gsecrets} 14.1.  GSecrets 14.1
+adds the @code{python-pyhibp} dependency (Have I Been Pwned breach audit)
+and its launcher no longer inserts its own module directory into
+@code{sys.path}, so the package now wraps its own site-packages into
+@code{GUIX_PYTHONPATH}.  All bumps were built (offloaded to base.home) and
+smoke-tested against their exact store outputs.
+
+Deferred: @code{python-googleapis-common-protos-6} 1.76.0,
+@code{python-grpcio-next}/@code{python-grpcio-status-next} 1.85.3 and
+@code{python-yandexcloud} 0.416.0 all hit the protobuf gencode floor
+(generated code requires runtime >= 6.33.5; Guix ships 6.31.1) -- bump the
+shared @code{python-protobuf-6-pep420} recipe in x-files and guix-ai-cloud
+in lockstep first.  Major jumps left for a dedicated pass: @code{stalwart}
+1.x, @code{newsflash} 6, @code{prismlauncher} 11, @code{python-anthropic}
+2.x, the @code{google-genai}/@code{google-adk}/@code{google-analytics-mcp}
+pin-coupled set, and the @code{kadr}/@code{tramp-rpc-server}/@code{sunshine}
+closures needing vendor/subproject regeneration.  Intentional pins kept:
+@code{python-agent-client-protocol} 0.9.0 (hermes ACP),
+@code{mission-center} 1.1.0 (GNOME 49 stack).")
+   (ru "Обновлены: @code{etcd} 3.7.4 (версионная переменная переименована в
+@code{etcd-3.7.4}; общая переменная @code{etcd} сохранена), @code{go2rtc}
+1.9.15, @code{officecli} 1.0.163, @code{penguin-mail} 1.0.12, @code{yaak}
+2026.9.1, @code{python-httpx2}/@code{python-httpcore2} 2.16.2,
+@code{gmobile-next} 0.7.5, @code{feedbackd-next} 0.8.11,
+@code{yandex-tracker-mcp} 0.10.0 и @code{gsecrets} 14.1.  В GSecrets 14.1
+появилась зависимость @code{python-pyhibp} (проверка паролей по Have I Been
+Pwned), а запускающий скрипт больше не добавляет собственный каталог
+модулей в @code{sys.path} --- пакет теперь сам оборачивает свои
+site-packages в @code{GUIX_PYTHONPATH}.  Все обновления собраны (с
+offload на base.home) и проверены на точных store-выводах.
+
+Отложено: @code{python-googleapis-common-protos-6} 1.76.0,
+@code{python-grpcio-next}/@code{python-grpcio-status-next} 1.85.3 и
+@code{python-yandexcloud} 0.416.0 упираются в пол protobuf gencode
+(сгенерированный код требует runtime >= 6.33.5; в Guix 6.31.1) --- сначала
+нужно синхронно поднять общий рецепт @code{python-protobuf-6-pep420} в
+x-files и guix-ai-cloud.  Мажорные переходы оставлены на отдельный проход:
+@code{stalwart} 1.x, @code{newsflash} 6, @code{prismlauncher} 11,
+@code{python-anthropic} 2.x, связанный пинами набор
+@code{google-genai}/@code{google-adk}/@code{google-analytics-mcp}, а также
+замыкания @code{kadr}/@code{tramp-rpc-server}/@code{sunshine}, требующие
+регенерации vendor/subproject.  Намеренные пины сохранены:
+@code{python-agent-client-protocol} 0.9.0 (hermes ACP),
+@code{mission-center} 1.1.0 (стек GNOME 49).")))
+ (entry
   (commit "d67bf75d0e64cbe8a19a5c3d9cf0f48e43000254")
   (title (en "Bun with TypeScript and Biome language servers")
          (ru "Bun с языковыми серверами TypeScript и Biome"))
