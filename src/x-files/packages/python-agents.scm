@@ -115,13 +115,13 @@ Agent Client Protocol, including typed messages and stdio transport.")
   (package
     (inherit python-httpcore)
     (name "python-httpcore2")
-    (version "2.15.1")
+    (version "2.16.2")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "httpcore2" version))
        (sha256
-        (base32 "1w3sfj5gjz125rj4nm1b9j28xp6pvk9hhm4i6pqa7qb0c8z6njx9"))))
+        (base32 "1lhmg0i3hjqais76s10g6yia95dk7mvd5d5vm6gjdxs4gc7rslbc"))))
     (arguments
      %release-arguments)
     (native-inputs (list python-hatchling python-hatch-fancy-pypi-readme
@@ -132,13 +132,13 @@ Agent Client Protocol, including typed messages and stdio transport.")
   (package
     (inherit python-httpx)
     (name "python-httpx2")
-    (version "2.15.1")
+    (version "2.16.2")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "httpx2" version))
        (sha256
-        (base32 "1xzyzkc5wcvr3wf79ag187gq9n3q9rp5860jbgkl3r7v119lhxgz"))))
+        (base32 "0x05hr1d9chrj9cf8v65py4clmdn2fnq3ziy30xqwzghg1b632vl"))))
     (arguments
      %release-arguments)
     (native-inputs (list python-hatchling python-hatch-fancy-pypi-readme
