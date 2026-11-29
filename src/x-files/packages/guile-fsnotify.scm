@@ -14,16 +14,16 @@
    (name "guile-fsnotify")
    (version
     (git-version "3.0.0" "0"
-                 "2c203ec6154cbb6ae9b3ac7bdc34189e5570453f"))
+                 "65f1adc1490696ebb562afd0ebb8acb44a0d0691"))
    (source
     (origin
      (method git-fetch)
      (uri (git-reference
            (url "https://codeberg.org/shegeley/guile-fsnotify")
-           (commit "2c203ec6154cbb6ae9b3ac7bdc34189e5570453f")))
+           (commit "65f1adc1490696ebb562afd0ebb8acb44a0d0691")))
      (file-name (git-file-name name version))
      (sha256
-      (base32 "1wi6i40nb1mhljf73ghyvmgask6dcjiyxxl5cdn4c3k0q6qgbb29"))))
+      (base32 "0lmchihz7mkxib7848dq7p55xklsrwn309hsbywyindwb504anxi"))))
    (build-system guile-build-system)
    (arguments
     ;; Upstream moved linux/ under guile/ (f96dd6b) so guile/ is the module
@@ -31,10 +31,6 @@
     (list #:source-directory "guile"
           #:phases
           #~(modify-phases %standard-phases
-              (add-after 'unpack 'update-test-runner-name
-                (lambda _
-                  (substitute* "tests.scm"
-                    (("test-runner\\*") "current-test-runner"))))
               (add-after 'build 'check
                 (lambda* (#:key (tests? #t) #:allow-other-keys)
                   (when tests?
