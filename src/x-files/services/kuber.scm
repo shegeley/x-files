@@ -34,6 +34,11 @@
   (config-file    k0s-controller-configuration-config-file    (default #f))
   (extra-arguments k0s-controller-configuration-extra-arguments (default '())))
 
+;; k0s pre-flight aborts below 65536; shepherd's forkexec inherits the daemon's
+;; 4096 default, so every start logged "RLIMIT_NOFILE current: 4095 / max: 4096".
+(define %k0s-limits
+  '((nofile 1048576 1048576)))
+
 (define (k0s-controller-shepherd-service config)
   (list
    (shepherd-service
@@ -52,6 +57,7 @@
                (if cfg (list "--config" cfg) '()))
           #$@(k0s-controller-configuration-extra-arguments config))
          #:environment-variables '#$%default-system-environment
+         #:resource-limits '#$%k0s-limits
          #:log-file #$(k0s-controller-log-file config)))
      (auto-start? #t)
      (stop #~(make-kill-destructor)))))
@@ -97,6 +103,7 @@
           #$(k0s-worker-configuration-token-file config)
           #$@(k0s-worker-configuration-extra-arguments config))
          #:environment-variables '#$%default-system-environment
+         #:resource-limits '#$%k0s-limits
          #:log-file #$(k0s-worker-log-file config)))
      (auto-start? #t)
      (stop #~(make-kill-destructor)))))
