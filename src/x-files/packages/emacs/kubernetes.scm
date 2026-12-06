@@ -5,8 +5,8 @@
  #:use-module ((guix build-system emacs) #:select (emacs-build-system))
  #:use-module ((guix licenses) #:prefix license:)
  #:use-module ((gnu packages emacs-build) #:select (emacs-dash emacs-s))
- #:use-module ((gnu packages emacs-xyz) #:select (emacs-magit-popup
-                                                  emacs-magit-section
+ #:use-module ((gnu packages emacs-xyz) #:select (emacs-magit
+                                                  emacs-magit-popup
                                                   emacs-request
                                                   emacs-transient
                                                   emacs-with-editor))
@@ -41,8 +41,8 @@
               (delete-file-recursively "tests"))))))
     (propagated-inputs
      (list emacs-dash
+           emacs-magit
            emacs-magit-popup
-           emacs-magit-section
            emacs-request
            emacs-s
            emacs-transient
