@@ -13,6 +13,9 @@
 
   #:use-module ((x-files packages kuber) #:select (helm kubectl))
 
+  #:use-module ((x-files packages emacs kubernetes) #:select (emacs-kubernetes))
+  #:use-module ((x-files packages emacs kubernetes-helm) #:select (emacs-kubernetes-helm))
+
   #:use-module ((x-files services kuber) #:select (k0s-worker-service-type
                                                    k0s-worker-configuration
                                                    k0s-controller-service-type
@@ -28,7 +31,7 @@
                                      #:summary "Emacs configuration to control kuber"
                                      #:commentary ""
                                      #:keywords '(k0s k8s kuber docker kubernetes system services control)
-                                     #:elisp-packages (list emacs-kubed)))
+                                     #:elisp-packages (list emacs-kubed emacs-kubernetes emacs-kubernetes-helm)))
    '()))
 
 (define zsh:k0s-kubectl-alias
@@ -46,7 +49,14 @@
           ;; Set to #f on client machines that only need kubectl/helm,
           ;; not a local k0s controller/worker (e.g. laptops/desktops
           ;; managing a remote cluster).
-          (server? #t))
+          (server? #t)
+          ;; ONLY for standalone worker hosts joining a remote controller.
+          ;; Never combine with server?: the default controller config runs
+          ;; --enable-worker, and two k0s processes fight over the single
+          ;; /run/k0s.yaml.lock (zone51 crash-looped on exactly that
+          ;; 2026-04..11 until the controller was disabled 2026-11-13).
+          ;; Workers on the controller host come from --enable-worker.
+          (worker? #f))
 
   (define (get-home-services config)
     (append (emacs-kuber config)
@@ -62,8 +72,10 @@
      (list (simple-service 'packages-for-kuber
                            profile-service-type (list kubectl)))
      (if server?
-         (list (service k0s-controller-service-type k0s-controller-config)
-               (service k0s-worker-service-type k0s-worker-config))
+         (list (service k0s-controller-service-type k0s-controller-config))
+         '())
+     (if worker?
+         (list (service k0s-worker-service-type k0s-worker-config))
          '())))
 
   (feature
