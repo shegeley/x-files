@@ -41,8 +41,11 @@ binding; the feature deliberately never copies or hides live data."
 
   (define (get-home-services _)
     (list
+     ;; No podman here: home-oci-service-type installs it; a second entry
+     ;; collides once an OS transformation (nvidia package-input-grafting)
+     ;; rewrites this list into a different store variant.
      (simple-service 'podman-packages home-profile-service-type
-                     (list podman podman-compose tree-sitter-dockerfile))
+                     (list podman-compose tree-sitter-dockerfile))
      (service home-oci-service-type
               (for-home (oci-configuration
                          (runtime 'podman)
