@@ -83,6 +83,10 @@ binding; the feature deliberately never copies or hides live data."
                (verbose? #t)))
      (service rootless-podman-service-type
               (rootless-podman-configuration
+               ;; #f: oci-service-type already installs podman; a second entry
+               ;; collides once an OS transformation (nvidia replace-mesa)
+               ;; rewrites one of them into a different store variant.
+               (podman #f)
                (subgids subs)
                (subuids subs)
                (containers-storage storage-driver))))))
