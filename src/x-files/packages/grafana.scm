@@ -10,16 +10,16 @@
 (define-public grafana-bin
   (package
     (name "grafana-bin")
-    (version "13.2.4")
+    (version "13.4.0")
     (source
      (let* ((arch (match (or (%current-target-system) (%current-system))
                     ("aarch64-linux" "arm64")
                     (_ "amd64")))
             (hash (match (or (%current-target-system) (%current-system))
                     ("aarch64-linux"
-                     "1av7bnq8ysyc0ncrw5yab4la9fwq6s021mzv452va1i73v9a05wm")
+                     "1x5w9zybbk1sb99x6k6ipixbqm5zhb20017fmrliy09k81x47hw3")
                     (_
-                     "1awjgdcg79k7rzrx0q73nd5fda7q38jp19jfgrh751fqiyc6b1y4"))))
+                     "08wdikz2yhnglh65jds8m5c3mvg04f93hjxxg9lpj5ks4vz8jr2k"))))
        (origin
          (method url-fetch)
          (uri (string-append
