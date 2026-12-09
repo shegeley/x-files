@@ -19,17 +19,17 @@
 (define targets (map car target->bin-name))
 
 (define target->hash
-  '(("x86_64-linux"  . "1yqn8h902b1hsyndwrw5mx4hhi95118qz6jd5p3sk0fqnkdmj238")
-    ("i686-linux"    . "07bdv3f2bg32i01q20dpgn49bbb3qb9iipg6zk8f641p9fa0hy76")
-    ("armhf-linux"   . "026jpipk3xd9akc5fa8jcr70bdiagk9h9x41p5sd9qwcygv6qxpr")
-    ("riscv64-linux" . "0vnwg22hqqshh0y05jjd4m01bymac9862ccxgl6k1lz1g8h47cxy")
-    ("aarch64-linux" . "0nyzw6a44bi47gr0id4ics2x9b17idycsahvkvimhq2akm1rs66p")))
+  '(("x86_64-linux"  . "00yx44xb1qrvx01i9sv7qmng1gy6pik96qd1bpp7d14m5l3l5vc2")
+    ("i686-linux"    . "1b8bpqpk2nxnk83ns7rvpn8xp4gqrcxhni9hk6lh03i8xmnwxxn1")
+    ("armhf-linux"   . "08nf4sy0z78z02h5dqb741iv7pg8nhwyzn71dis9czdc22wmfyp8")
+    ("riscv64-linux" . "120rd4ba2f7wxrf7ifzi4vihl0v71wmhb4psfcj9fx5jbashm760")
+    ("aarch64-linux" . "1nrn1njl3x6xl9j92sffb49y0qca73s5q5xkrg21ljy0jbjwzbbd")))
 
 (define-public task
   (let* [(target    (or (%current-target-system) (%current-system)))
          (task.bin  (assoc-ref target->bin-name target))
          (hash      (assoc-ref target->hash target))
-         (version   "3.54.0")
+         (version   "3.55.0")
          (uri       (string-append
                      "https://github.com/go-task/"
                      "task/releases/download/"
