@@ -18,14 +18,14 @@
 (define-public pluely
   (package
     (name "pluely")
-    (version "1.1.0")
+    (version "1.2.0")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://github.com/iamsrikanthnani/pluely/releases/download/app-v"
                            version "/Pluely_" version "_amd64.deb"))
        (sha256
-        (base32 "0anhcaqdq2hcks1m90c80prgh8qd54a4lymwkb8p205hnp5f13w3"))))
+        (base32 "11yg2hqg21xc8556f7mcds98p8b3w03l6c4gbi8mfydvn0hq8yw1"))))
     (build-system binary-build-system)
     (arguments
      (list
