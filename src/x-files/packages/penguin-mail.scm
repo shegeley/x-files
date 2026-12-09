@@ -20,7 +20,7 @@
 (define-public penguin-mail
   (package
     (name "penguin-mail")
-    (version "1.0.12")
+    (version "1.1.1")
     (source
      (origin
        (method url-fetch)
@@ -28,7 +28,7 @@
              "https://github.com/c9dev/penguin-mail/releases/download/v"
              version "/penguin-mail-" version "-x86_64.tar.gz"))
        (sha256
-        (base32 "1sf98jllfkc27xx2ksk6pv3hgx3kjpm99z2pk2dvqba6g5jmlfgl"))))
+        (base32 "0a8lwci01hvyp5dylvkf2bl4q7agj17zci9hanq39qy03fzwjypr"))))
     (build-system binary-build-system)
     (arguments
      (list
