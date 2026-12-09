@@ -25,15 +25,15 @@
 (define targets (map car target->arch-name))
 
 (define target->hash
-  '(("x86_64-linux"  . "15cmgvdnzd6r8i98ls3bskwz5hyzaqk1jyp7lgqhsyr0m2s317l9")
-    ("aarch64-linux" . "08qzn5sq73nj83w3i6krgv8gxw8vd15n7nwnz9jc0hx3vw9wh2pa")
-    ("armhf-linux"   . "1z046j0dhz60yv0ksgnaxlasjpcmszwk3s7gslsafvyr6z4r78x0")))
+  '(("x86_64-linux"  . "1q493mjpj125dlh95bxqap8vgid9jjlk5k904v3az9dr1h4c9acr")
+    ("aarch64-linux" . "0359hf60h4cq5vyybq3z40sxz9qxg01awx8m5hm9bv7b2j5whgb9")
+    ("armhf-linux"   . "0hx83n9lzbv3zgmy5gyxil1ng4y0z7rgilriwp7ydc51pccka6d9")))
 
 (define-public coder
   (let* [(target  (or (%current-target-system) (%current-system)))
          (arch    (assoc-ref target->arch-name target))
          (hash    (assoc-ref target->hash target))
-         (version "2.37.5")
+         (version "2.39.6")
          (uri     (string-append
                    "https://github.com/coder/"
                    "coder/releases/download/"
