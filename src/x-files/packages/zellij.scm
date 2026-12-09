@@ -10,8 +10,8 @@
     ("aarch64-linux" . "aarch64")))
 
 (define target->zellij-hash
-  '(("x86_64-linux"  . "1z7f30vlr0wmlmmrj1hmhxqan4pyh5h6g7z3akhfhnjx7zhc5g20")
-    ("aarch64-linux" . "0sx18hqfw5m898lvhd8vxlpl7s4s7kjwmrqljpdzhlyxz8m81w05")))
+  '(("x86_64-linux"  . "193zn6hyr729bqqqgq78m8dgfzrzq8an9bnia4xhadn2aw9j2cqn")
+    ("aarch64-linux" . "0p3w91wdd4sdy50v7ba5agky6j7npz2d98n0znh2v8ilmqgaywak")))
 
 (define-public zellij
   (let* [(target (or (%current-target-system) (%current-system)))
@@ -19,7 +19,7 @@
          (hash   (assoc-ref target->zellij-hash target))]
     (package
       (name "zellij")
-      (version "0.45.1")
+      (version "0.46.1")
       (source
        (origin
          (method url-fetch/tarbomb)
