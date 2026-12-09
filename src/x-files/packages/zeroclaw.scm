@@ -9,7 +9,7 @@
 
   #:use-module ((guix licenses) #:prefix license:))
 
-(define zeroclaw-version "0.1.7-beta.30")
+(define zeroclaw-version "0.9.0")
 
 (define target->zeroclaw-target
   ;; TODO: add others
@@ -19,7 +19,7 @@
 
 (define target->zeroclaw-hash
   ;; TODO: add others
-  '(("x86_64-linux"  . "1nzi72m1nrdb9dgwxc9zk1q3cg4fr34ik9fvi806wa88l545q11h")))
+  '(("x86_64-linux"  . "1fbxa2v3fgmg7w65jvvwcfffxsj1x961sx5hd3k2xzqrsk9xz76f")))
 
 (define-public zeroclaw
   (let* [(target (or (%current-target-system) (%current-system)))
@@ -31,11 +31,13 @@
       (version (string-append "v" zeroclaw-version))
       (source (origin
                 (method url-fetch)
+                ;; Stable tags are single-v (v0.9.0); the old beta tag was
+                ;; literally vv0.1.7-beta.30, hence the former "v" prefix.
                 (uri (string-append
                       "https://github.com/"
                       "zeroclaw-labs/zeroclaw/"
                       "releases/download/"
-                      "v" version "/" archive-filename))
+                      version "/" archive-filename))
                 (sha256 (base32 hash))))
       (build-system binary-build-system)
       (arguments (list
@@ -43,6 +45,12 @@
                   #:patchelf-plan `'(("zeroclaw" ("gcc")))
                   #:install-plan `'(("./zeroclaw" "/bin/"))
                   #:phases #~(modify-phases %standard-phases
+                               ;; 0.9.0's tarball adds a single web/ subdir,
+                               ;; which GNU unpack would chdir into; extract
+                               ;; flat so ./zeroclaw stays reachable.
+                               (replace 'unpack
+                                 (lambda* (#:key source #:allow-other-keys)
+                                   (invoke "tar" "xzf" source)))
                                (add-after 'unpack 'chmod
                                  (lambda _ (chmod "./zeroclaw" #o755))))))
       (supported-systems targets)
