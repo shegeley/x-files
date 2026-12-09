@@ -27,14 +27,14 @@
 (define targets (map car target->bin-name))
 
 (define target->hash
-  '(("x86_64-linux"  . "04jp0cz3mq9jga54389bnhczys38ydk408zvrrgb0k3k21lnrd10")
-    ("aarch64-linux" . "0qqpg0ch66qxy59nhf2fbdlswcj91ccl51npp21sn90sn8i6yhdg")))
+  '(("x86_64-linux"  . "08mrqmkmqf1wr4mc11f6j7c5hc34phygjsbz23fs0jlma58n2ij4")
+    ("aarch64-linux" . "0n0bj230q5k8kdh8bd742immg9r8qqgwckx9rg5zprkzzb9ipkv0")))
 
 (define-public go2rtc
   (let* [(target      (or (%current-target-system) (%current-system)))
          (go2rtc.bin  (assoc-ref target->bin-name target))
          (hash        (assoc-ref target->hash target))
-         (version     "1.9.15")
+         (version     "1.10.0")
          (uri         (string-append
                        "https://github.com/AlexxIT/go2rtc/releases/download/"
                        "v" version
