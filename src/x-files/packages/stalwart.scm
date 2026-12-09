@@ -13,14 +13,14 @@
 (define targets (map car target->bin-name))
 
 (define target->hash
-  '(("x86_64-linux"  . "069aj5whqzva8rnn7mby95kfzz25c9bx2fsnqs5q504spjgwfnp1")
-    ("aarch64-linux" . "0yx5vgl8faybj3iw5fnxiq5vy3is4r7kwrghn0ba68kzac2s2y52")))
+  '(("x86_64-linux"  . "0zfwqnn219c5hkwqljx6xc7iwjcwlvy8vpjin52rksapprkbd0af")
+    ("aarch64-linux" . "1m4fkg7yjag16d3pjnl01ghvh5hr5y3hb58byysw1n07pncmf65v")))
 
 (define-public stalwart
   (let* [(target  (or (%current-target-system) (%current-system)))
          (bin     (assoc-ref target->bin-name target))
          (hash    (assoc-ref target->hash target))
-         (version "1.1.1")
+         (version "1.2.4")
          (uri     (string-append
                    "https://github.com/stalwartlabs/stalwart/"
                    "releases/download/v" version "/"
