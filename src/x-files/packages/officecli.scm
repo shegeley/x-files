@@ -18,14 +18,14 @@
 (define targets (map car target->bin-name))
 
 (define target->hash
-  '(("x86_64-linux"  . "15gsrwaq00bdzr5qkqi89air8gwsar6hg4wpclif5zmfjg97akds")
-    ("aarch64-linux" . "10zzjzwpq88ssh3xxaij2ijlpgq8smplr9wiqvpd55dhblg4xpcl")))
+  '(("x86_64-linux"  . "1kgx76hb2qczpwk3grwpwqizb0qpl342xrv9507w48xrw3xwlm2l")
+    ("aarch64-linux" . "0akcl1gggm9nsmi798yjhkz2maf4b3sba2sg7vi3cncy3rc3abl4")))
 
 (define-public officecli
   (let* [(target        (or (%current-target-system) (%current-system)))
          (officecli.bin (assoc-ref target->bin-name target))
          (hash          (assoc-ref target->hash target))
-         (version       "1.0.163")
+         (version       "1.0.164")
          (uri           (string-append
                          "https://github.com/iOfficeAI/"
                          "OfficeCLI/releases/download/"
