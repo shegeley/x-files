@@ -16,14 +16,14 @@
 (define targets (map car target->bin-name))
 
 (define target->hash
-  '(("x86_64-linux"  . "037061mg7cm2nqbymdvgh758k1bfrdp0n2v150lvsm8ydz87ysjc")
-    ("aarch64-linux" . "0453ys9a59p02isc9lfn5n2m1g4hbmsbbqq2xyk78askhqp05w3r")))
+  '(("x86_64-linux"  . "02rgkn7k384d8895shl11sjw4266i7cymj0f8gm9fj748al3hk6v")
+    ("aarch64-linux" . "02ahix3v3nswgjimbs05k0frn0a75bs2k4mp9hy5n7r3d1vbv95p")))
 
 (define-public rust-mcp-filesystem
   (let* [(target   (or (%current-target-system) (%current-system)))
          (mcp.bin  (assoc-ref target->bin-name target))
          (hash     (assoc-ref target->hash target))
-         (version  "0.4.5")
+         (version  "0.5.1")
          (uri      (string-append
                     "https://github.com/rust-mcp-stack/"
                     "rust-mcp-filesystem/"
