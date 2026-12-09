@@ -49,14 +49,14 @@
 (define-public kubectl
   (package
     (name "kubectl")
-    (version "1.37.1")
+    (version "1.37.4")
     (source (origin
               (method url-fetch)
               (uri (string-append "https://dl.k8s.io/release/v"
                                   version "/bin/linux/amd64/kubectl"))
               (sha256
                (base32
-                "1a111s4h848dxjmyyp1vffww74phr6110ymp134l9ymngvviysb5"))))
+                "1a2cgx4y3w6ajpgmqx06z1kyyqrh1lhg92z9vg2n97yflcr8ddyv"))))
     (build-system trivial-build-system)
     (native-inputs `(("source" ,source)))
     (arguments
@@ -78,14 +78,14 @@
 (define-public helm
   (package
     (name "helm")
-    (version "4.3.1")
+    (version "4.3.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "https://get.helm.sh/helm-v"
                                   version "-linux-amd64.tar.gz"))
               (sha256
                (base32
-                "0jz5gwszb4irkmmxldhpb2kzw8bp1187nim220dx24q9wa5ah0q4"))))
+                "0mh68vbvvzwkbzyyhppgpwyp7x0g17zwk2awc5zycdd3ipk7kpvc"))))
     (build-system trivial-build-system)
     (arguments
      `(#:modules ((guix build utils))
