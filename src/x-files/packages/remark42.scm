@@ -10,8 +10,8 @@
     ("aarch64-linux" . "arm64")))
 
 (define target->remark42-hash
-  '(("x86_64-linux"  . "16hdffz078v003icx6b7bmxkv8ay6gy5cadgpsxj60g362gs6zqg")
-    ("aarch64-linux" . "11axjj0rl0l1kk3cnq1ndvqhjl6wy0kjn9szqcabmm5wsg92a7cf")))
+  '(("x86_64-linux"  . "0bz172kid23qx0rimp41lg524csipg9vb4agvhcr3p744dvg1w69")
+    ("aarch64-linux" . "1apysmg251r7nmkjb33571b04hnnvq97j1qm0lkhjkhfsqkgm930")))
 
 (define-public remark42
   (let* [(target (or (%current-target-system) (%current-system)))
@@ -19,7 +19,7 @@
          (hash   (assoc-ref target->remark42-hash target))]
     (package
       (name "remark42")
-      (version "1.18.0")
+      (version "1.19.0")
       (source
        (origin
          (method url-fetch)
