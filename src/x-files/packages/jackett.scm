@@ -26,14 +26,14 @@
 (define targets (map car target->tarball))
 
 (define target->hash
-  '(("x86_64-linux"  . "14s098wsxgx5j0lf974lc25kjcv9hm4iscry02dyadcb6y8yg9aa")
-    ("aarch64-linux" . "0mar1rmkrzgddj3n2815baprvg05lp0jik3p85pqyiijpxyrmf0g")))
+  '(("x86_64-linux"  . "1yr0kz81npnngah0b0mn5by2s21afnnr39qiydfjqlx3f6zy644w")
+    ("aarch64-linux" . "1sj0s5ayqz1hvba6qiv3xrqlhdw7x5nva81pybxg7gvcs70hdm7x")))
 
 (define-public jackett
   (let* ((target  (or (%current-target-system) (%current-system)))
          (tarball (assoc-ref target->tarball target))
          (hash    (assoc-ref target->hash target))
-         (version "0.24.2884"))
+         (version "0.25.118"))
     (package
       (name "jackett")
       (version version)
