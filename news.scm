@@ -1,6 +1,55 @@
 (channel-news
  (version 0)
  (entry
+  (commit "c786a5c")
+  (title (en "Binary package bumps across the toolchain")
+         (ru "Обновления бинарных пакетов"))
+  (body
+   (en "Eighteen packages bumped, each built and smoke-tested on its
+exact store output: @code{go2rtc} 1.9.15 → 1.10.0, @code{task} 3.54.0 →
+3.55.0, @code{officecli} 1.0.163 → 1.0.164, @code{zellij} 0.45.1 → 0.46.1,
+@code{remark42} 1.18.0 → 1.19.0, @code{coder} 2.37.5 → 2.39.6,
+@code{stalwart} 1.1.1 → 1.2.4, @code{jackett} 0.24.2884 → 0.25.118,
+@code{deno} 2.9.7 → 2.9.9, @code{grafana-bin} 13.2.4 → 13.4.0,
+@code{kubectl} 1.37.1 → 1.37.4, @code{helm} 4.3.1 → 4.3.3,
+@code{node-vscode-js-debug-latest} 1.140.0 → 1.140.1,
+@code{rust-mcp-filesystem} 0.4.5 → 0.5.1, @code{penguin-mail} 1.0.12 →
+1.1.1, @code{pluely} 1.1.0 → 1.2.0, @code{vault} 2.0.4 → 2.2.2, and
+@code{zeroclaw} v0.1.7-beta.30 → v0.9.0.  Also added @code{terraform}
+1.17.3 (BUSL binary zip, mirroring the vault recipe).  @code{zeroclaw}
+needed two fixes: stable tags are single-v (@code{v0.9.0}, the old beta
+tag was literally @code{vv0.1.7-beta.30}), and its 0.9.0 tarball adds a
+single @file{web/} subdir that GNU @code{unpack} would chdir into, so
+unpack is replaced with a flat extraction.  The @code{vault} and
+@code{terraform} source hashes were fetched through the local xray HTTP
+proxy because releases.hashicorp.com is blocked from this network.
+Deferred: @code{k0s} 1.36 → 1.37 (live-cluster minor bump, needs an
+operator decision), @code{minio} (intentional pin, upstream open-source
+downloads are 410 Gone), and @code{ntfyr} (Rust cargo-vendor closure
+regeneration plus a heavy source build).")
+   (ru "Обновлены восемнадцать пакетов; каждый собран и проверен
+смоук-тестом на точном store-выводе: @code{go2rtc} 1.9.15 → 1.10.0,
+@code{task} 3.54.0 → 3.55.0, @code{officecli} 1.0.163 → 1.0.164,
+@code{zellij} 0.45.1 → 0.46.1, @code{remark42} 1.18.0 → 1.19.0,
+@code{coder} 2.37.5 → 2.39.6, @code{stalwart} 1.1.1 → 1.2.4,
+@code{jackett} 0.24.2884 → 0.25.118, @code{deno} 2.9.7 → 2.9.9,
+@code{grafana-bin} 13.2.4 → 13.4.0, @code{kubectl} 1.37.1 → 1.37.4,
+@code{helm} 4.3.1 → 4.3.3, @code{node-vscode-js-debug-latest} 1.140.0 →
+1.140.1, @code{rust-mcp-filesystem} 0.4.5 → 0.5.1, @code{penguin-mail}
+1.0.12 → 1.1.1, @code{pluely} 1.1.0 → 1.2.0, @code{vault} 2.0.4 → 2.2.2
+и @code{zeroclaw} v0.1.7-beta.30 → v0.9.0.  Также добавлен
+@code{terraform} 1.17.3 (BUSL-бинарник в zip, по образцу рецепта vault).
+Для @code{zeroclaw} понадобились две правки: стабильные теги с одной v
+(@code{v0.9.0}; старый бета-тег был буквально @code{vv0.1.7-beta.30}), а
+тарбол 0.9.0 добавляет единственный подкаталог @file{web/}, в который GNU
+@code{unpack} сделал бы chdir, поэтому распаковка заменена на плоскую.
+Хэши исходников @code{vault} и @code{terraform} получены через локальный
+HTTP-прокси xray, поскольку releases.hashicorp.com заблокирован из этой
+сети.  Отложено: @code{k0s} 1.36 → 1.37 (минорный bump живого кластера,
+нужно решение оператора), @code{minio} (намеренный пин, upstream-загрузки
+открытой версии 410 Gone) и @code{ntfyr} (регенерация Rust cargo-vendor
+замыкания плюс тяжёлая сборка из исходников).")))
+ (entry
   (commit "36369af")
   (title (en "Major bumps, hermes, and closure regenerations")
          (ru "Мажорные обновления, hermes и регенерация замыканий"))
