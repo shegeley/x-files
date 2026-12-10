@@ -7,15 +7,15 @@
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (nonguix licenses))
 
-(define vault-version "2.0.4")
+(define vault-version "2.2.2")
 
 (define target->vault-target
   '(("x86_64-linux"  . "amd64")
     ("aarch64-linux" . "arm64")))
 
 (define target->vault-hash
-  '(("x86_64-linux"  . "11zk5nxzpvbmrhkc04c55jpa113r1x14j73hcgq9vwlfbzcffabl")
-    ("aarch64-linux" . "10y696n9s4pnjxk5xn3k1f3byzq379wcvy2lrza0raacs3ynifw7")))
+  '(("x86_64-linux"  . "1i6k2m2j1pj3kg1msm0dfb5qxpjk59ysywg35yb0jdhi77qys02p")
+    ("aarch64-linux" . "04navmv3klmqgaawx7n544jx2922qmv4xwi7kg5d26k0fa34qqvq")))
 
 (define-public vault
   (let* [(target      (or (%current-target-system) (%current-system)))
