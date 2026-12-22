@@ -53,3 +53,47 @@ can version, reuse, and share.  It uses a declarative configuration language
 the changes needed to reach that state, tracking resource dependencies and
 state across runs.")
       (license (nonfree "https://www.hashicorp.com/bsl")))))
+
+(define terraform-ls-version "0.39.1")
+
+(define target->terraform-ls-hash
+  '(("x86_64-linux"  . "1h7rvv75h4ififi9p4krllm42s5l7720d7mfgl2ci3hs9a71aapy")
+    ("aarch64-linux" . "0vgkk86hfdc4k6av3pg3c87pjmazzmrwklq6rhqgq32qfagnsam7")))
+
+;; HashiCorp's official Terraform language server (hover, completion,
+;; diagnostics) — the interactive half of the terraform dev story
+;; (eglot-server-programs entry on the emacs side).  MPL-2.0, unlike the
+;; BUSL terraform CLI.
+(define-public terraform-ls
+  (let* [(target          (or (%current-target-system) (%current-system)))
+         (terraform-target (assoc-ref target->terraform-target target))
+         (hash             (assoc-ref target->terraform-ls-hash target))]
+    (package
+      (name "terraform-ls")
+      (version terraform-ls-version)
+      (source
+       (origin
+         (method url-fetch)
+         (uri (string-append
+               "https://releases.hashicorp.com/terraform-ls/" version
+               "/terraform-ls_" version "_linux_" terraform-target ".zip"))
+         (sha256 (base32 hash))))
+      (build-system copy-build-system)
+      (native-inputs (list unzip))
+      (arguments
+       (list
+        #:install-plan #~'(("terraform-ls" "bin/"))
+        #:phases
+        #~(modify-phases %standard-phases
+            (replace 'unpack
+              (lambda* (#:key source #:allow-other-keys)
+                (invoke "unzip" source)
+                (chmod "terraform-ls" #o755))))))
+      (supported-systems (map car target->terraform-ls-hash))
+      (home-page "https://github.com/hashicorp/terraform-ls")
+      (synopsis "Terraform language server")
+      (description
+       "terraform-ls is HashiCorp's official language server for Terraform,
+providing completion, hover documentation, go-to-definition and diagnostics
+for HCL configuration files to any LSP-capable editor.")
+      (license license:mpl2.0))))
