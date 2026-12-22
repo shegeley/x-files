@@ -1,6 +1,24 @@
 (channel-news
  (version 0)
  (entry
+  (commit "29a95f9")
+  (title (en "New package: terraform-ls 0.39.1")
+         (ru "Новый пакет: terraform-ls 0.39.1"))
+  (body
+   (en "Added @code{terraform-ls} 0.39.1 — HashiCorp's official Terraform
+language server (MPL-2.0 binary; hover, completion, diagnostics for HCL).
+The interactive half of the terraform dev story: g-files wires it into
+eglot's @code{eglot-server-programs} for @code{terraform-mode}.  The
+release zip was injected into the store with @command{guix download
+file://} because releases.hashicorp.com is blocked from this network.")
+   (ru "Добавлен @code{terraform-ls} 0.39.1 — официальный языковой
+сервер Terraform от HashiCorp (MPL-2.0 бинарник; hover, автодополнение,
+диагностика для HCL).  Интерактивная половина terraform-инструментария:
+g-files подключает его в @code{eglot-server-programs} для
+@code{terraform-mode}.  Релизный zip подложен в store через
+@command{guix download file://}, так как releases.hashicorp.com
+заблокирован из этой сети.")))
+ (entry
   (commit "5ed0916")
   (title (en "New package: splix 2.0.2")
          (ru "Новый пакет: splix 2.0.2"))
