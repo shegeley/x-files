@@ -1,6 +1,27 @@
 (channel-news
  (version 0)
  (entry
+  (commit "5ed0916")
+  (title (en "New package: splix 2.0.2")
+         (ru "Новый пакет: splix 2.0.2"))
+  (body
+   (en "Added @code{splix} 2.0.2 — the OpenPrinting continuation of the
+QPDL/SPL2 CUPS driver (guix's own splix is pinned to a 2013 SVN fork).
+The 2.0.x series adds the models the fork lacks: Samsung ml1860, ml1865,
+ml1865w, ml1670, m2020/m2070/m262x/m267x/m283x, scx3400, Xerox ph3020,
+ph3052, ph3260, wc3025, wc3215, wc3225 and the Samsung-based HP Laser
+10x/13x.  Built and smoke-tested on the exact store output:
+@file{ml1865w.ppd.gz} reports ModelName \"Samsung ML-1865W Series\" and
+passes @command{cupstestppd} with warnings only.")
+   (ru "Добавлен @code{splix} 2.0.2 — продолжение QPDL/SPL2-драйвера
+CUPS от OpenPrinting (splix в guix прибит к форку 2013 года).  Серия
+2.0.x добавляет модели, которых в форке нет: Samsung ml1860, ml1865,
+ml1865w, ml1670, m2020/m2070/m262x/m267x/m283x, scx3400, Xerox ph3020,
+ph3052, ph3260, wc3025, wc3215, wc3225 и HP Laser 10x/13x на базе
+Samsung.  Собран и проверен смоук-тестом на точном store-выводе:
+@file{ml1865w.ppd.gz} отдаёт ModelName \"Samsung ML-1865W Series\" и
+проходит @command{cupstestppd} только с предупреждениями.")))
+ (entry
   (commit "c786a5c")
   (title (en "Binary package bumps across the toolchain")
          (ru "Обновления бинарных пакетов"))
