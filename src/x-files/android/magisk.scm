@@ -8,12 +8,12 @@
 (define-public magisk
  (package
   (name "magisk")
-  (version "28.0")
+  (version "31.1")
   (source
    (origin
     (method url-fetch)
-    (uri (string-append "https://github.com/topjohnwu/Magisk/releases/download/v28.0/Magisk-v" version ".apk"))
-    (sha256 (base32 "1qkzhzzb00n9jpws0m9xpj9iwd5kxz7bs2zjwm0imazq56nfn7hv"))))
+    (uri (string-append "https://github.com/topjohnwu/Magisk/releases/download/v31.1/Magisk-v" version ".apk"))
+    (sha256 (base32 "1ry6db1dgy5p2nksf0mz3sy0av03gg44a348nfgs7bqqlg0gmkl9"))))
   (build-system copy-build-system)
   (synopsis "The Magic Mask for Android")
   (home-page "https://github.com/topjohnwu/Magisk")
