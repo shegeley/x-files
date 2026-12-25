@@ -12,8 +12,8 @@
   #:use-module ((gnu packages guile-xyz) #:select (guile-srfi-125)))
 
 (define-public clojureism
- (let [(version "0.0.3")
-       (hash "0w3l5bpjx3nchbqc71r01qpj7r6mpgcwrnn5mp9kggvxlszd53qa")]
+ (let [(version "0.0.7")
+       (hash "1xfa2apdfjpirszmgz1mi7arkc4h3lbgbdgi4hm4192gi7bbhwh9")]
   (package
    (name "clojureism")
    (version version)
