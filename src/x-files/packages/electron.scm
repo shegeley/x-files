@@ -14,11 +14,11 @@
 (define-public electron-42
   (package
     (inherit electron-36)
-    (version "42.11.6")
+    (version "42.11.18")
     (source
      (origin
        (method url-fetch/zipbomb)
        (uri (string-append "https://github.com/electron/electron/releases/download/v"
                            version "/electron-v" version "-linux-x64.zip"))
        (sha256
-        (base32 "0wnnjh8hxdgk0ag3i6rixyparirgz1w7i6fhqf3xwl2akqmgsqz6"))))))
+        (base32 "15hs9280xskz097nwvgv01q7lly8mfxqhj26s0yl26plblz6j0y7"))))))
