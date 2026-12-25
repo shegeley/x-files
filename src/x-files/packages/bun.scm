@@ -7,14 +7,14 @@
   #:use-module ((guix licenses) #:prefix license:)
   #:export (bun))
 
-(define version "1.4.4")
+(define version "1.5.0")
 
 (define system->release
   ;; Upstream SHASUMS256.txt, converted to nix-base32.
   '(("x86_64-linux"  . (("arch" . "x64")
-                        ("hash" . "0p1rrgy55nry189wdnrlfl3xib8pag2iavcs1yg1b00b5gxwp35z")))
+                        ("hash" . "13ivad1jr0ms3np8kj3rn61w6l9qfnppf68zyh5xvhqj63a710m8")))
     ("aarch64-linux" . (("arch" . "aarch64")
-                        ("hash" . "03l5qzw8dgwbdrvnsgb79x2xza9qa21fmfq23rb5hvhxylvbp9ms")))))
+                        ("hash" . "0ngic9q7z9xncjks70b3cdkps1afp8i7l690i7s7qx3hrc5j7w14")))))
 
 (define (release-origin system)
   "The upstream zip for @var{system} (unpacked), falling back to x86_64."
