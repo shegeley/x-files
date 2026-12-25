@@ -34,16 +34,16 @@
 (define nixd
   (package
     (name "nixd")
-    (version "2.9.3")
+    (version "2.9.5")
     (source
      (origin
        (method url-fetch)
-       ;; Pinned to the commit the "2.9.3" annotated tag resolves to (tags
+       ;; Pinned to the commit the "2.9.5" annotated tag resolves to (tags
        ;; are mutable refs; the commit is not).
        (uri (string-append
              "https://github.com/nix-community/nixd/archive/"
-             "bb5030707c8c7f2ec5c848a7f1f96a65cebf83b9.tar.gz"))
-       (sha256 (base32 "08hmmsq7pynmmvw57fvq4kcm07gbrc4mmv8a9lyxj9lr52i40f4z"))
+             "9737f7d9ba91c7ce62d0e1ad0a94c85cefa52706.tar.gz"))
+       (sha256 (base32 "0j19h182ry7fv5m3482wmza213avfn7zrv51s2sqxm8vdr2pl5mz"))
        (file-name (string-append name "-" version ".tar.gz"))))
     (build-system meson-build-system)
     (arguments
