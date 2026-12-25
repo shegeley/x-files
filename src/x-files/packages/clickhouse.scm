@@ -11,8 +11,8 @@
 
   #:use-module ((nonguix build-system binary) #:select (binary-build-system)))
 
-(define %clickhouse-version "26.8.31.2")
-(define %clickhouse-release-tag "v26.8.31.2-lts")
+(define %clickhouse-version "26.11.31.17")
+(define %clickhouse-release-tag "v26.11.31.17-stable")
 
 (define (clickhouse-url file)
   (string-append
@@ -27,12 +27,12 @@
     ("_"             . "amd64")))
 
 (define %hashes
-  '((common ("aarch64-linux" . "0rhj315qglfap5hc52xcg8w54ixjmr6pvvcvk0hf3iayyp6w0sfs")
-            ("_"             . "07mh249b1pd555q5s45ssq01r950cw4gpkqp35r9k0mdgvm42s2d"))
-    (server ("aarch64-linux" . "1vz8957ym554sqjnx3ygrlcw99z9glq8zppzihs4jhr6n3cq2q43")
-            ("_"             . "1iqkminc419fp9w5835mlpjqi607ylmfn8p298vc7zanhazm6j0g"))
-    (client ("aarch64-linux" . "1ldp6p0h1a8j6lk4spmjnw4xl71spl11iyai5qnx7x99dhbvc2fh")
-            ("_"             . "1i8lni335kfs70za4y3iny5my82liiz2dmpnxg3fc3mmddz0qq4f"))))
+  '((common ("aarch64-linux" . "0d86xjqg1jvmm4s2xmfzpj0h0r01y14c8y6l9h20p5sfk1bvkzwk")
+            ("_"             . "0jvglm53xc9rk0bvxx75hng7bgkn49m69qbx2khzncdk9md1yrsm"))
+    (server ("aarch64-linux" . "1dzip5ngh5qzf70qwk6glx9mz5z1iwrysd8225mw29qcsq4n64s1")
+            ("_"             . "1971jbm2i61x3mc51xkwqaid1f1xlqpbm61frgv62ynfcifrlani"))
+    (client ("aarch64-linux" . "195njw6vji77pcwj8fkcxwjwqg7923a74qga5mmijibpb05awb0b")
+            ("_"             . "1wxpg9v1929sv7x439zkvyp89nv3xvwhamxpv7xbvvljk21mkq7r"))))
 
 (define (current-system*) (or (%current-target-system) (%current-system)))
 
