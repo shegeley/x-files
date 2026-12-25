@@ -1,6 +1,96 @@
 (channel-news
  (version 0)
  (entry
+  (commit "d3602681b83920a51ca35a2a5b29b4d4ef35d3c2")
+  (title (en "Twenty-five package upgrades plus new flutter 3.50.4 FHS container; three GNOME/Rust apps blocked on glib")
+         (ru "Двадцать пять обновлений пакетов плюс новый flutter 3.50.4 FHS-контейнер; три GNOME/Rust-приложения заблокированы glib"))
+  (body
+   (en "Each upgraded package was built and smoke-tested on its exact store output.
+New: @code{flutter} 3.50.4, an FHS container wrapping the official
+SDK (@code{flutter-bin} repacked unmodified); the first launch
+materializes a writable SDK copy in the sandbox home.
+Binaries: @code{biblioteca} 1.7 -> 1.8, @code{biome} 2.6.4 -> 2.6.12,
+@code{bun} 1.4.4 -> 1.5.0, @code{clickhouse-bin} 26.8.31.2 -> 26.11.31.17
+(moved from the lts to the stable release track), @code{coder} 2.39.6 ->
+2.40.4, @code{deno} 2.9.9 -> 2.9.10, @code{glab} 1.124.0 -> 1.141.0,
+@code{gsecrets} 14.1 -> 14.2, @code{jackett} 0.25.118 -> 0.25.273,
+@code{magisk} 28.0 -> 31.1, @code{max-messenger} 26.36.0 -> 26.46.0 (needed
+@code{libpng} added to the wrapper libs), @code{nixd} 2.9.3 -> 2.9.5,
+@code{pgbouncer} 1.26.1 -> 1.26.2, @code{xray-core} v26.3.27 -> v26.12.22,
+@code{zellij} 0.46.1 -> 0.46.2, @code{clojure-tools} 1.12.6.1673 ->
+1.12.8.1691, @code{clojureism} 0.0.3 -> 0.0.7, @code{vscode-js-debug} 1.140.1
+-> 1.151.0.  @code{kadr} 0.8.1 -> 0.9.0 moved to a new @code{electron-44}
+44.12.0 package (upstream's package-lock left Electron 42; the native
+node-pty addon is now compiled via npm's bundled node-gyp against pre-seeded
+Electron headers, and npm goes through the npmmirror registry because
+registry.npmjs.org keeps idling out from this network).  @code{phoc} 0.57.0
+-> 0.59.0 and @code{phosh} 0.58.0 -> 0.59.0 needed upstream's four
+text-input-v2 wlroots patches applied in wrap order plus new @code{dconf} and
+@code{pipewire} inputs.  @code{rs-key} 0.4.11 -> 0.5.0 (all fifteen firmware
+images re-verified against upstream SHA256SUMS; new @code{romu} variant).
+@code{emacs-mcp-server-lib} 0.4.0 -> 0.5.0, @code{google-analytics-mcp}
+1.1.0 -> 1.1.1.  Python: @code{anthropic} 2.12.0 -> 2.25.0,
+@code{httpcore2}/@code{httpx2} 2.16.2 -> 2.18.2, @code{mcp} +
+@code{mcp-types} 2.3.0 -> 2.4.1, @code{starlette-hermes} 1.10.0 -> 1.11.2,
+@code{grpcio-next} + @code{grpcio-status-next} 1.85.3 -> 1.86.1,
+@code{yandexcloud} 0.416.0 -> 0.421.0, @code{yandex-tracker-mcp} 0.10.0 ->
+0.11.0, @code{google-genai} 2.34.0 -> 3.12.0 (upstream switched from httpx to
+httpx2; propagated inputs updated), @code{google-adk} 2.15.0 -> 2.17.1,
+@code{opentelemetry-*} 1.45.2 -> 1.46.2 and 0.66b2 -> 0.67b2,
+@code{recurring-ical-events} 3.8.2 -> 3.10.3.  Also @code{electron-42}
+42.11.6 -> 42.11.18 (still the pinned major for other consumers).
+Deferred: @code{citations} 0.11.0, @code{mission-center} 1.2.0 and
+@code{newsflash} 6.1.0 all require GTK 4.24+ / GLib >= 2.88 while this Guix
+still has GTK 4.22.1 / GLib 2.86.5 -- retry after the next channel float.
+@code{k0s} stays at 1.36.6 (live-cluster operator decision, as before),
+@code{minio} stays pinned (upstream downloads are 410 Gone), the Emacs
+snapshot packages keep their snapshot policy, and @code{polkit-next} stays at
+124 (upstream's newest tag is 124; the 0.120 the updater found is the old
+numbering scheme).")
+   (ru "Каждый обновлённый пакет собран и проверен смоук-тестом на точном
+store-выводе.  Новое: @code{flutter} 3.50.4, FHS-контейнер вокруг
+официального SDK (@code{flutter-bin} переупакован без изменений); при
+первом запуске в домашнем каталоге песочницы материализуется
+записываемая копия SDK.  Бинарники: @code{biblioteca} 1.7 -> 1.8, @code{biome} 2.6.4 ->
+2.6.12, @code{bun} 1.4.4 -> 1.5.0, @code{clickhouse-bin} 26.8.31.2 ->
+26.11.31.17 (переход с lts на stable-трек), @code{coder} 2.39.6 -> 2.40.4,
+@code{deno} 2.9.9 -> 2.9.10, @code{glab} 1.124.0 -> 1.141.0,
+@code{gsecrets} 14.1 -> 14.2, @code{jackett} 0.25.118 -> 0.25.273,
+@code{magisk} 28.0 -> 31.1, @code{max-messenger} 26.36.0 -> 26.46.0
+(потребовалось добавить @code{libpng} в библиотеки обёртки), @code{nixd}
+2.9.3 -> 2.9.5, @code{pgbouncer} 1.26.1 -> 1.26.2, @code{xray-core}
+v26.3.27 -> v26.12.22, @code{zellij} 0.46.1 -> 0.46.2, @code{clojure-tools}
+1.12.6.1673 -> 1.12.8.1691, @code{clojureism} 0.0.3 -> 0.0.7,
+@code{vscode-js-debug} 1.140.1 -> 1.151.0.  @code{kadr} 0.8.1 -> 0.9.0
+переехал на новый пакет @code{electron-44} 44.12.0 (package-lock апстрима
+ушёл с Electron 42; нативный node-pty теперь собирается через встроенный в
+npm node-gyp по заранее подложенным заголовкам Electron, а npm идёт через
+реестр npmmirror, потому что registry.npmjs.org из этой сети постоянно
+отваливается по таймауту).  @code{phoc} 0.57.0 -> 0.59.0 и @code{phosh}
+0.58.0 -> 0.59.0 потребовали четыре патча wlroots из серии text-input-v2 в
+порядке wrap-файла плюс новые входы @code{dconf} и @code{pipewire}.
+@code{rs-key} 0.4.11 -> 0.5.0 (все пятнадцать образов прошивки заново сверены
+с SHA256SUMS апстрима; новый вариант @code{romu}).
+@code{emacs-mcp-server-lib} 0.4.0 -> 0.5.0, @code{google-analytics-mcp} 1.1.0
+-> 1.1.1.  Python: @code{anthropic} 2.12.0 -> 2.25.0,
+@code{httpcore2}/@code{httpx2} 2.16.2 -> 2.18.2, @code{mcp} +
+@code{mcp-types} 2.3.0 -> 2.4.1, @code{starlette-hermes} 1.10.0 -> 1.11.2,
+@code{grpcio-next} + @code{grpcio-status-next} 1.85.3 -> 1.86.1,
+@code{yandexcloud} 0.416.0 -> 0.421.0, @code{yandex-tracker-mcp} 0.10.0 ->
+0.11.0, @code{google-genai} 2.34.0 -> 3.12.0 (апстрим перешёл с httpx на
+httpx2; propagated-входы обновлены), @code{google-adk} 2.15.0 -> 2.17.1,
+@code{opentelemetry-*} 1.45.2 -> 1.46.2 и 0.66b2 -> 0.67b2,
+@code{recurring-ical-events} 3.8.2 -> 3.10.3.  Также @code{electron-42}
+42.11.6 -> 42.11.18 (всё ещё прибитый мажор для остальных потребителей).
+Отложено: @code{citations} 0.11.0, @code{mission-center} 1.2.0 и
+@code{newsflash} 6.1.0 требуют GTK 4.24+ / GLib >= 2.88, а в этом Guix пока
+GTK 4.22.1 / GLib 2.86.5 -- повторить после ближайшего обновления каналов.
+@code{k0s} остаётся на 1.36.6 (решение оператора живого кластера, как и
+раньше), @code{minio} остаётся прибитым (загрузки апстрима отвечают 410
+Gone), Emacs-пакеты на snapshot-политике сохраняют её, а @code{polkit-next}
+остаётся на 124 (новейший тег апстрима -- 124; найденный апдейтером 0.120 --
+старая схема нумерации).")))
+ (entry
   (commit "29a95f9")
   (title (en "New package: terraform-ls 0.39.1")
          (ru "Новый пакет: terraform-ls 0.39.1"))
