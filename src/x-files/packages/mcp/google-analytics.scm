@@ -22,7 +22,8 @@
                                                           python-starlette
                                                           python-uvicorn
                                                           python-websockets))
-  #:use-module ((x-files packages python-agents) #:select (python-mcp-2))
+  #:use-module ((x-files packages python-agents) #:select (python-mcp-2
+                                                           python-httpx2))
   #:use-module ((gnu packages python-xyz)      #:select (python-anyio
                                                           python-click
                                                           python-distro
@@ -95,16 +96,13 @@
 (define-public python-grpcio-status-next
   (package
     (name "python-grpcio-status-next")
-    (version "1.85.3")
+    (version "1.86.1")
     (source
      (origin
        (method url-fetch)
-       (uri (string-append
-             "https://files.pythonhosted.org/packages/c7/71/"
-             "ba7f84cf971cde6b59957f75e4a79438395f21e3a4e1c2617001957e8d09/"
-             "grpcio_status-" version ".tar.gz"))
+       (uri "https://files.pythonhosted.org/packages/e2/94/b48d5848eea3a32dc2d6eac05c480ffe012583824fdf3f46f32916ffb38e/grpcio_status-1.86.1.tar.gz")
        (sha256
-        (base32 "1dj67r6j2s6xaaa11ng5m2ab9qkzg6l1j8qwsakqp58p142rm0wb"))))
+        (base32 "1mqjqqcgk3ibmrf8rdh704806jkhzkqyzn6ck8clx6gn6zwvjbav"))))
     (build-system pyproject-build-system)
     ;; Pure-Python wrapper around grpcio-next's already-built C core; no
     ;; ext_modules of its own.  Tests need a live grpc server -- skip.
@@ -160,32 +158,26 @@ clients require.")
   (package
     (inherit python-opentelemetry-api)
     (name "python-opentelemetry-api-next")
-    (version "1.45.2")
+    (version "1.46.2")
     (source
      (origin
        (method url-fetch)
-       (uri (string-append
-             "https://files.pythonhosted.org/packages/19/14/"
-             "cf3a6b6448849656e1e5f4e2101f3988dc6789724050096aba1bc5ccf592/"
-             "opentelemetry_api-" version ".tar.gz"))
+       (uri "https://files.pythonhosted.org/packages/ce/34/4c10355ecd42186c1b6585ec1bb8515e7ea2b62aa271664feb60f723e9e1/opentelemetry_api-1.46.2.tar.gz")
        (sha256
-        (base32 "1d56rmsrqdcrwaaw76vxcymphnlhnsilrwx7wz5n3zg546701c6p"))))
+        (base32 "05md4m3nbfaxdrdl3rdcs6g73x7m935kffsfrqpmkgfcmych4x4d"))))
     (arguments (list #:tests? #f))
     (native-inputs (list python-hatchling))))
 
 (define-public python-opentelemetry-semantic-conventions-next
   (package
     (name "python-opentelemetry-semantic-conventions-next")
-    (version "0.66b2")
+    (version "0.67b2")
     (source
      (origin
        (method url-fetch)
-       (uri (string-append
-             "https://files.pythonhosted.org/packages/37/3f/"
-             "50f95972b50e8e353f5b9342034c9cd17730f1956f009ce6a3fbbd89f9ce/"
-             "opentelemetry_semantic_conventions-" version ".tar.gz"))
+       (uri "https://files.pythonhosted.org/packages/c7/23/48b8eaade2d11e6e72631fa1c6fec657fb9599a31336e6e6b7585d08a7b7/opentelemetry_semantic_conventions-0.67b2.tar.gz")
        (sha256
-        (base32 "0xj99hd3q46c46hgwn8mmh1r8kc2f4z3sk8xf5kfp0s3vjjz39bx"))))
+        (base32 "142gph2lbhf6gs4i6lkfz03b1r8691as35zjpjj9g72rv6zjmpnd"))))
     (build-system pyproject-build-system)
     (arguments (list #:tests? #f))
     (propagated-inputs (list python-opentelemetry-api-next))
@@ -203,16 +195,13 @@ recent instrumentation code (e.g. gen_ai.* attributes used by
   (package
     (inherit python-opentelemetry-sdk)
     (name "python-opentelemetry-sdk-next")
-    (version "1.45.2")
+    (version "1.46.2")
     (source
      (origin
        (method url-fetch)
-       (uri (string-append
-             "https://files.pythonhosted.org/packages/7b/1a/"
-             "74a21d4d6969fb8b432ac397e66112a8167a6deb267ea4559dbaf2fe91ef/"
-             "opentelemetry_sdk-" version ".tar.gz"))
+       (uri "https://files.pythonhosted.org/packages/9a/cc/44fc87fca6fb42087e4897e5cffa5064277b838b55e66a7cf1c6c9ccef0b/opentelemetry_sdk-1.46.2.tar.gz")
        (sha256
-        (base32 "1394hkc63x2srvykswsdz4v2fscy0w10xjqdcyhz67yj7phlvv3y"))))
+        (base32 "1nn8cazh0nbb9lazna28413abgw1nylk2dbcg1mdgz4zkc4g3m5p"))))
     (arguments (list #:tests? #f))
     (propagated-inputs
      (list python-opentelemetry-api-next
@@ -295,16 +284,13 @@ dimensions/metrics, audiences, etc).")
 (define-public python-google-genai
   (package
     (name "python-google-genai")
-    (version "2.34.0")
+    (version "3.12.0")
     (source
      (origin
        (method url-fetch)
-       (uri (string-append
-             "https://files.pythonhosted.org/packages/22/89/"
-             "4621aee9cb183efa5b8a187f0e315c49fddcfb8cd7f238b4a3bf4946dcd0/"
-             "google_genai-" version ".tar.gz"))
+       (uri "https://files.pythonhosted.org/packages/8c/47/e6300a3eacb9fe8bae0e275f588feeee9437975e6287e6cc3443a8c1b95b/google_genai-3.12.0.tar.gz")
        (sha256
-        (base32 "0dzg0qw937l7088a27nvy9q50aqhynpg0746jrxid11kyzrjq64f"))))
+        (base32 "0y6xc8cxg9zmldab4s2ya65zk1k8ik4s2fzrysip8rmhxfmw0cz2"))))
     (build-system pyproject-build-system)
     ;; Test suite hits the live Gemini/Vertex AI API.
     (arguments (list #:tests? #f))
@@ -312,7 +298,8 @@ dimensions/metrics, audiences, etc).")
      (list python-anyio
            python-distro
            python-google-auth
-           python-httpx
+           ;; google-genai 3.x moved from httpx to httpx2.
+           python-httpx2
            python-pydantic
            python-requests
            python-sniffio
@@ -335,16 +322,13 @@ and Vertex AI), used here only as a transitive dependency of
 (define-public python-google-adk
   (package
     (name "python-google-adk")
-    (version "2.15.0")
+    (version "2.17.1")
     (source
      (origin
        (method url-fetch)
-       (uri (string-append
-             "https://files.pythonhosted.org/packages/02/5f/"
-             "cf1b1cbd525ea2622f7f2d62a8e375bf351d4fff29288d1f3af21ecfce75/"
-             "google_adk-" version ".tar.gz"))
+       (uri "https://files.pythonhosted.org/packages/0f/ff/43e4ab0b740f507d76b48b87959cd7c12d9648b11229323d10ee1339a594/google_adk-2.17.1.tar.gz")
        (sha256
-        (base32 "0rf01syyg58j9in7ivaphmchac4ch4r813f1d5xrwvlcjyg1sj7w"))))
+        (base32 "1cg8rb8sc45ann1n89ygavi7d673y7i1mlfxilvgcp1mkmdxyxhq"))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -407,16 +391,16 @@ helpers.")
 (define-public google-analytics-mcp
   (package
     (name "google-analytics-mcp")
-    (version "1.1.0")
+    (version "1.1.1")
     (source
      (origin
        (method url-fetch)
        (uri (string-append
-             "https://files.pythonhosted.org/packages/b5/bb/"
-             "fcd5ef4a391d225806a3e167db68bca8b6ccf4c51fc945810506ccf40768/"
+             "https://files.pythonhosted.org/packages/4b/ad/"
+             "cdb77e34cee179028b85d2460e2fb062c9634dfe797fb4a817829920f406/"
              "analytics_mcp-" version ".tar.gz"))
        (sha256
-        (base32 "0znidwwd2db3hmrbdkxwq9g234d1mlpwz1d2ccl1vrawc0wjjz2i"))))
+        (base32 "0gl9xb23y7d5r9md4xdv5qx97frz4y68s909ry4xqshi76sb1mra"))))
     (build-system pyproject-build-system)
     ;; Runtime needs a live GA4 property + Google OAuth credentials.
     (arguments
