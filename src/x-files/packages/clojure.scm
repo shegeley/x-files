@@ -10,7 +10,7 @@
 (define-public clojure-tools
   (package
     (name "clojure-tools")
-    (version "1.12.6.1673")
+    (version "1.12.8.1691")
     (source
      (origin
        (method url-fetch)
@@ -19,7 +19,7 @@
        ;; GitHub release for the same reason; sha256 cross-checked).
        (uri (string-append "https://github.com/clojure/brew-install/releases/download/"
                            version "/clojure-tools-" version ".tar.gz"))
-       (sha256 (base32 "0g02xj14vnd7j0pv9wh5a6ydax06f4nzkbz2q89szmbmis2r94gy"))))
+       (sha256 (base32 "05k3bihb3wvqlfz2ra06wj4lbmbhjkd7prdnb4c5zif1awrn5jkk"))))
     (build-system copy-build-system)
     (arguments
      (list
