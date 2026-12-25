@@ -55,13 +55,13 @@
 (define-public python-anthropic
   (package
     (name "python-anthropic")
-    (version "2.12.0")
+    (version "2.25.0")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "anthropic" version))
        (sha256
-        (base32 "0wvigb6ccwz7z0jv0i1fml0rkbqiir5pcg2zzpsvlsyd1cjns7jp"))))
+        (base32 "1dfnvjciwvfllfw010g5fvhw4mspv0ijwxlp04i7cim9v66n634y"))))
     (build-system pyproject-build-system)
     ;; Cloud-transport tests require additional provider SDKs.  Keep the
     ;; installed import/requirements check; Hermes tests client construction.
@@ -116,13 +116,13 @@ Agent Client Protocol, including typed messages and stdio transport.")
   (package
     (inherit python-httpcore)
     (name "python-httpcore2")
-    (version "2.16.2")
+    (version "2.18.2")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "httpcore2" version))
        (sha256
-        (base32 "1lhmg0i3hjqais76s10g6yia95dk7mvd5d5vm6gjdxs4gc7rslbc"))))
+        (base32 "07br3ixjxpprqyanqp3pnzzhgcvyn16in3fbcxxsigyfmvbyk557"))))
     (arguments
      %release-arguments)
     (native-inputs (list python-hatchling python-hatch-fancy-pypi-readme
@@ -133,13 +133,13 @@ Agent Client Protocol, including typed messages and stdio transport.")
   (package
     (inherit python-httpx)
     (name "python-httpx2")
-    (version "2.16.2")
+    (version "2.18.2")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "httpx2" version))
        (sha256
-        (base32 "0x05hr1d9chrj9cf8v65py4clmdn2fnq3ziy30xqwzghg1b632vl"))))
+        (base32 "1nr2xsgidyhlgyjwkbnsmgigsf7h32djddqn4p4ksb9g7lhxmyrf"))))
     (arguments
      %release-arguments)
     (native-inputs (list python-hatchling python-hatch-fancy-pypi-readme
@@ -150,13 +150,13 @@ Agent Client Protocol, including typed messages and stdio transport.")
 (define-public python-mcp-types
   (package
     (name "python-mcp-types")
-    (version "2.3.0")
+    (version "2.4.1")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "mcp_types" version))
        (sha256
-        (base32 "0qn33xw88p9zm3fr5smpk9c7xpdds7kcw3wljjdf2pmkxm4nbr6i"))))
+        (base32 "0ni9cyrlkmsq4ri4vi62hyc4fs2zaisx47qhry317x3brw71j3ik"))))
     (build-system pyproject-build-system)
     (arguments
      %release-arguments)
@@ -172,13 +172,13 @@ Agent Client Protocol, including typed messages and stdio transport.")
   (package
     (inherit python-starlette)
     (name "python-starlette-hermes")
-    (version "1.10.0")
+    (version "1.11.2")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "starlette" version))
        (sha256
-        (base32 "16szd3h7j1531wgchfgidkwngj8zkg3ms8zp6hkm5qy1sjc90fdq"))))
+        (base32 "1p49rnj4383938svpi89b6642fhi9ynp0maz3p3y8aqlpf4yl7qv"))))
     (arguments
      (list
       #:tests? #f))
@@ -190,13 +190,13 @@ Agent Client Protocol, including typed messages and stdio transport.")
   (package
     (inherit python-mcp)
     (name "python-mcp-2")
-    (version "2.3.0")
+    (version "2.4.1")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "mcp" version))
        (sha256
-        (base32 "1n1l5gyyyc03p7kwviir1ymg11rnxnpf1166i3f5kw0w8i87l54b"))))
+        (base32 "0383nlp2alfryazyb2hz430zn1y7bqdafjc7qc06c7rv36scw5wn"))))
     (arguments
      %release-arguments)
     (native-inputs (list python-hatchling python-tomlkit))
