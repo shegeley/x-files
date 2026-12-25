@@ -19,8 +19,8 @@
 ;; checked out in the reference clone.  meson.build's own version string
 ;; ('1.6') lags the "v1.7" tag at this commit -- an upstream inconsistency,
 ;; not a packaging bug.
-(define %biblioteca-version "1.7")
-(define %biblioteca-commit "e4185cfa788d9112e6780f9780c1a790ee4b1847")
+(define %biblioteca-version "1.8")
+(define %biblioteca-commit "0989bef34b51319fa4162aded1b1fae566d6ec38")
 
 ;; Biblioteca vendors its JS "framework" (gsx/ThemeSelector/persistWindowState
 ;; etc.) as the `troll' git submodule rather than an npm dependency.  Fetch it
@@ -35,7 +35,7 @@
           (recursive? #t)))
     (file-name (git-file-name "biblioteca" %biblioteca-version))
     (sha256
-     (base32 "0mpcwd34vccdh8g5hgqqk280m4pqs9g73hjm70qh3w0zvpiby69x"))))
+     (base32 "0p3p4dimnym20yv0m68bg4mbjxcx8i9md2wgg9lcjf5q5i1ss6ay"))))
 
 (define-public biblioteca
   (package
