@@ -7,15 +7,15 @@
   #:use-module ((guix licenses) #:prefix license:)
   #:export (biome))
 
-(define version "2.6.4")
+(define version "2.6.12")
 
 (define system->release
   ;; musl builds are static: no patchelf.  npm `dist.integrity' (sha512)
   ;; verified, then hashed with `guix hash'.
   '(("x86_64-linux"  . (("arch" . "x64")
-                        ("hash" . "10k6xi6r06ws8nah8sjp16zjcm7pzi00g5r6lf3zpij4lqsllwcc")))
+                        ("hash" . "1hfmjrins95gl8lls63r79m6717x9jhdfdsc4azr3sbldcv2f7gd")))
     ("aarch64-linux" . (("arch" . "arm64")
-                        ("hash" . "1pmdk67pg5f6026h3b34h30s5zgpqklbx8s4cv5d9f5c1qvap7py")))))
+                        ("hash" . "1c6lzbb1l51kzyjjcfw362i0v91rnp0vf56h8qrkjzsymdrrcl0d")))))
 
 (define (release-origin system)
   "The upstream npm tarball for @var{system}, falling back to x86_64."
