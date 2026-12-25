@@ -14,12 +14,12 @@
 ;; package definition (and so features/deno.scm and dape-deno.scm don't form
 ;; a module cycle importing each other).
 (define node-vscode-js-debug-latest
-  (let* [(version "1.140.1")
+  (let* [(version "1.151.0")
          (uri (string-append
                "https://github.com/microsoft/vscode-js-debug/"
                "releases/download/v" version
                "/js-debug-dap-v" version ".tar.gz"))
-         (hash "1bvzjbwycwlydwp5wfxhscfnim7qxwlgvba23ynydp5zphqsnby7")]
+         (hash "1m17xydzdryn8kyb6baazbq6df23nb4hjxsq09nhl9187swz81p1")]
     (package
       (inherit node-vscode-js-debug-1.86.0)
       (version version)
