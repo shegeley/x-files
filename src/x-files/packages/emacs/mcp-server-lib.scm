@@ -10,7 +10,7 @@
 (define emacs-mcp-server-lib
   (package
     (name "emacs-mcp-server-lib")
-    (version "0.4.0")
+    (version "0.5.0")
     ;; Overrides the same-named package in (gnu packages emacs-xyz), which
     ;; is stuck at 0.3.0, while emacs-org-mcp's Package-Requires wants >=
     ;; 0.4.0.  Channel packages shadow dependency-channel ones by name.
@@ -22,7 +22,7 @@
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1s81xi9k4jfz49a1zqnw8rr5q20jbp0840qy59974h4r3vkz1kf1"))))
+        (base32 "0sqacmiz7qk89lihphbwmnhzr9im0zvpv65f5wqj9s5cgxz2id4w"))))
     (build-system emacs-build-system)
     (arguments
      (list
