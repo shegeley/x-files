@@ -9,7 +9,7 @@
 
   #:use-module ((guix licenses) #:prefix license:))
 
-(define xray-core-version "26.3.27")
+(define xray-core-version "26.12.22")
 
 (define target->xray-core-target
   '(("x86_64-linux"  . "linux-64")
@@ -18,8 +18,8 @@
 (define targets (map car target->xray-core-target))
 
 (define target->xray-core-hash
-  '(("x86_64-linux"  . "1bn8yw47ciihk6zfc3qykl8b5x1cjzaclpp3drvrfkbl6zwrmk93")
-    ("aarch64-linux" . "0g21h3g8rr39rf19sqzqj7gnzgj2i84csrqgfdzhbqqlwqx2hc2d")))
+  '(("x86_64-linux"  . "0knksywhqyxkli3p8z11sjzx6r8ymqcf23m0q4bv2l49xvmcbnbh")
+    ("aarch64-linux" . "1mjbkjzfvjrfpmbzrd0hlhq15pqbhqic07irxsyrlm6d8xlvp1c2")))
 
 (define-public xray-core
   (let* [(target (or (%current-target-system) (%current-system)))
