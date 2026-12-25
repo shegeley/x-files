@@ -67,13 +67,13 @@ Calendar exports) into RFC 5545-compliant files with proper
 (define-public python-recurring-ical-events
   (package
     (name "python-recurring-ical-events")
-    (version "3.8.2")
+    (version "3.10.3")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "recurring_ical_events" version))
        (sha256
-        (base32 "13ng18m84hphp7l9a68wmdpz7qj9hp6zmpm18z6wbpmps0qsycg7"))))
+        (base32 "0ammgk0sgiww61nban0ahjqnrh62xyy3k4rifk1i2x99gc9274ms"))))
     (build-system pyproject-build-system)
     (arguments
      (list

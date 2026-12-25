@@ -80,16 +80,13 @@ and pluggable serializers.")
 (define-public python-grpcio-next
   (package
     (name "python-grpcio-next")
-    (version "1.85.3")
+    (version "1.86.1")
     (source
      (origin
        (method url-fetch)
-       (uri (string-append
-             "https://files.pythonhosted.org/packages/1e/48/"
-             "8e14d92cca434b448c7018654da80f574aea3663f7d1f87ed044455c45c6/"
-             "grpcio-" version ".tar.gz"))
+       (uri "https://files.pythonhosted.org/packages/2a/74/da73092a5af63c4b799df7c4062f6523b1a0a934fccdede1cbc2c0445a31/grpcio-1.86.1.tar.gz")
        (sha256
-        (base32 "1d5qbrjscd294rkvcz2pq8xr1r6b4r5n77gmvcg7gf093dfz264f"))))
+        (base32 "1s4c2b04xfmhzr0ksmbjh212j65bkkbg4vpx2hpma4hyxfv8wia6"))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -174,16 +171,13 @@ registered-method API) run correctly.")
 (define-public python-yandexcloud
   (package
     (name "python-yandexcloud")
-    (version "0.416.0")
+    (version "0.421.0")
     (source
      (origin
        (method url-fetch)
-       (uri (string-append
-             "https://files.pythonhosted.org/packages/83/89/"
-             "45780a6264e2a1b86181d4910577cfc0e8bf3364fa8c1582518a54615994/"
-             "yandexcloud-" version ".tar.gz"))
+       (uri "https://files.pythonhosted.org/packages/bb/78/56fb1ec1eab6416aaad9dd2ce0dcfa09947e72086a531dc86f34f198099c/yandexcloud-0.421.0.tar.gz")
        (sha256
-        (base32 "0771jp8nd7ja8w1b75sqvha7nkncsmz0m5h8ln03zdpr8yd3b935"))))
+        (base32 "1d4yiqzqsh05x9pm9ihmdk9dbpp1m3p4x6jif62nyyg6hb6pp8rk"))))
     (build-system pyproject-build-system)
     ;; No tests shipped in the sdist; the generated gRPC stubs are import-only.
     (arguments
@@ -220,16 +214,13 @@ account keys.")
 (define-public yandex-tracker-mcp
   (package
     (name "yandex-tracker-mcp")
-    (version "0.10.0")
+    (version "0.11.0")
     (source
      (origin
        (method url-fetch)
-       (uri (string-append
-             "https://files.pythonhosted.org/packages/6b/89/"
-             "8e100d3ecb383babad0b0fa2e08385f7343b79d9dfaad3f714c6c9adcd18/"
-             "yandex_tracker_mcp-" version ".tar.gz"))
+       (uri "https://files.pythonhosted.org/packages/dc/ab/20ab7266a0e2995750b44311115ab5320d117c6bcf5a8651b329ca6d302d/yandex_tracker_mcp-0.11.0.tar.gz")
        (sha256
-        (base32 "02xns1y5aqp8hr8xwhdjbxy4wwr1wm5c095lfyhgjasi36hznpsj"))))
+        (base32 "0frk030bxadcpi0as4r1zvf60yy9kcbpbfk02xp4n6rlqwr5rbv0"))))
     (build-system pyproject-build-system)
     (arguments
      (list
