@@ -1,5 +1,5 @@
 (define-module (x-files packages kadr)
-  #:use-module ((x-files packages electron)   #:select (electron-42))
+  #:use-module ((x-files packages electron)   #:select (electron-44))
   #:use-module ((guix licenses)                #:prefix license:)
   #:use-module ((guix packages)                #:select (package
                                                          origin
@@ -23,7 +23,7 @@
 ;; (x-files packages postman)/dconf.
 (define %kadr-guile-ini-extensions (list guile-ini guile-smc guile-lib))
 
-(define %kadr-version "0.8.1")
+(define %kadr-version "0.9.0")
 
 (define kadr-source
   (origin
@@ -33,7 +33,7 @@
           (commit (string-append "v" %kadr-version))))
     (file-name (git-file-name "kadr" %kadr-version))
     (sha256
-     (base32 "1mn7n41k05vmfqfz7knn5j2pl6yn7b57g878kf74xpmmpw7nzwmq"))))
+     (base32 "0qczjq688blyxljb1dsdl2y8jb1lsm3pk4xw3aq656h6mfd51qh3"))))
 
 ;; Electron headers for the exact version pinned in kadr's package-lock.json
 ;; (42.4.0), fetched from the npmmirror CDN and pre-seeded into node-gyp's
@@ -41,9 +41,9 @@
 (define kadr-electron-headers
   (origin
     (method url-fetch)
-    (uri "https://npmmirror.com/mirrors/electron/v42.4.0/node-v42.4.0-headers.tar.gz")
+    (uri "https://npmmirror.com/mirrors/electron/v44.12.0/node-v44.12.0-headers.tar.gz")
     (sha256
-     (base32 "1fn0paz3ybdl131b4ilvl1rcwliw8nibvgi93bgas3nlz1bgqzbm"))))
+     (base32 "13sd6pcl4wxrgbmg525wjnk700jam8jvl3sb86mkhaxdzjv0dg0y"))))
 
 ;; kadr ships no prebuilt release -- npm/Vite/Electron source only -- and
 ;; its own "postinstall": "electron-rebuild -f -w node-pty" recompiles
@@ -85,7 +85,7 @@
          (setenv "npm_config_cache" "/tmp/npm-cache")
          ;; The "electron" devDependency's own postinstall would otherwise
          ;; download its ~120MB prebuilt zip too -- it is never used, since
-         ;; the packaged app runs against this channel's own electron-42;
+         ;; the packaged app runs against this channel's own electron-44;
          ;; only its package.json (which @electron/rebuild reads to detect
          ;; the target ABI version) is needed, and that is written
          ;; regardless of this flag.
@@ -107,6 +107,11 @@
          ;; rewritten to an absolute store path before invoking
          ;; electron-rebuild directly (which is exactly kadr's own
          ;; "postinstall" script).
+         ;; registry.npmjs.org keeps idling out from this network; use the
+         ;; npmmirror registry (same tarballs, integrity-checked against the
+         ;; lockfile) plus retries.
+         (setenv "npm_config_registry" "https://registry.npmmirror.com")
+         (setenv "npm_config_fetch_retries" "5")
          (invoke "npm" "ci" "--ignore-scripts" "--no-audit" "--no-fund")
          ;; node_modules/**/.bin entries are symlinks into each package's
          ;; real directory; patching the symlink path itself would replace
@@ -127,16 +132,25 @@
          ;; ignores npm_config_disturl.  Pre-seed node-gyp's devDir
          ;; (~/.electron-gyp, HOME is /tmp) with the exact locked version's
          ;; headers so no download is attempted.
-         (mkdir-p "/tmp/.electron-gyp/42.4.0")
+         (mkdir-p "/tmp/.electron-gyp/44.12.0")
          (invoke (string-append #$(specification->package "tar") "/bin/tar")
                  "-xzf" #$kadr-electron-headers
-                 "-C" "/tmp/.electron-gyp/42.4.0" "--strip-components=1")
+                 "-C" "/tmp/.electron-gyp/44.12.0" "--strip-components=1")
          ;; node-gyp 12 only trusts a pre-existing devDir when its
          ;; installVersion marker matches (node-gyp 12.4.0 ships 11);
          ;; without it the headers are re-downloaded anyway.
-         (call-with-output-file "/tmp/.electron-gyp/42.4.0/installVersion"
+         (call-with-output-file "/tmp/.electron-gyp/44.12.0/installVersion"
            (lambda (port) (display "11" port)))
-         (invoke "node_modules/.bin/electron-rebuild" "-f" "-w" "node-pty")
+         ;; kadr v0.9.0 dropped electron-rebuild from its toolchain; drive
+         ;; npm's bundled node-gyp directly against the pre-seeded headers
+         ;; (same devdir+target electron-rebuild would have used).
+         (with-directory-excursion "node_modules/node-pty"
+           (invoke (string-append #$node "/bin/node")
+                   (string-append
+                    #$node "/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js")
+                   "rebuild" "--target=44.12.0"
+                   "--devdir=/tmp/.electron-gyp"
+                   "--dist-url=https://npmmirror.com/mirrors/electron"))
          ;; node-gyp's intermediate build/ tree (Makefiles, config.gypi,
          ;; .o/.d files) embeds this derivation's absolute build directory
          ;; and isn't needed past this point -- keep only the final
@@ -159,7 +173,7 @@
                                #:directories? #t))
          (copy-recursively "node_modules" #$output)))
    #:options (list #:hash-algo 'sha256
-                   #:hash (base32 "149bl7qih0acw13k1absb52ygja0njxwiq3awh5d3hhgivxn98g2")
+                   #:hash (base32 "1hycjwb0r9s0a00cl8wkqvhdryrp3wnh212x0nxigy8fyhrl7pc7")
                    #:recursive? #t)))
 
 ;; Chromium's own sandbox setup fails under Guix (no setuid chrome-sandbox
@@ -266,7 +280,7 @@ exec env \\
                                           #$@(if claude
                                                  (list ":" (file-append claude "/bin"))
                                                  '()))
-                            #$(file-append electron-42 "/bin/electron")
+                            #$(file-append electron-44 "/bin/electron")
                             app)))
                 (chmod (string-append bin "/kadr") #o755)
 
@@ -279,7 +293,7 @@ exec env \\
           ;; with correct RPATHs; nothing here needs patchelf.
           (delete 'validate-runpath)))))
     (native-inputs (list node))
-    (inputs (append (list electron-42 (specification->package "ffmpeg"))
+    (inputs (append (list electron-44 (specification->package "ffmpeg"))
                     (or (and claude (list claude)) '())))
     (supported-systems '("x86_64-linux"))
     (home-page "https://github.com/HelpFreedom/kadr")

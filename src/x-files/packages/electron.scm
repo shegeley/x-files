@@ -22,3 +22,17 @@
                            version "/electron-v" version "-linux-x64.zip"))
        (sha256
         (base32 "15hs9280xskz097nwvgv01q7lly8mfxqhj26s0yl26plblz6j0y7"))))))
+
+;; kadr v0.9.0 moved its package-lock to Electron 44; same mechanical bump
+;; as electron-42 above.
+(define-public electron-44
+  (package
+    (inherit electron-42)
+    (version "44.12.0")
+    (source
+     (origin
+       (method url-fetch/zipbomb)
+       (uri (string-append "https://github.com/electron/electron/releases/download/v"
+                           version "/electron-v" version "-linux-x64.zip"))
+       (sha256
+        (base32 "18r1mh2j2zw6s6jfcsaigswraflw4rm1fk791lxvcnkk0a8bmqbw"))))))
