@@ -13,14 +13,14 @@
   ;; TODO: remove when merged https://codeberg.org/guix/guix/pulls/8586
   (package
     (name "qbs")
-    (version "3.3.1")
+    (version "3.4.1")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://qt/qbs/"
                                   version "/qbs-src-" version ".tar.gz"))
               (sha256
                (base32
-                "13wsmyjhgn7dahsqs1ym535x9r1n0pci1aii2cqkmj30zfjmi2sx"))))
+                "0f5piq46szmn5yxan56aqhy61y0d565vhyyxlx7xzbywa5fxsn7f"))))
     (build-system qt-build-system)
     (arguments
      (list
