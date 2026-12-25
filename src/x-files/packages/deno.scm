@@ -16,14 +16,14 @@
 (define targets (map car target->bin-name))
 
 (define target->hash
-  '(("x86_64-linux"  . "02fr3nlqs45h913dpv71n2lni0mysz7s8pk6mcx4y473xykp3l4n")
-    ("aarch64-linux" . "1wbdqd46h06h57bd88z0c8nszdyppxxs3zmbc214r6q2yb78g1q3")))
+  '(("x86_64-linux"  . "0qrbrc4jx24fckq931z9mh4273rrfsc6c90ws1b1rl20547krrlc")
+    ("aarch64-linux" . "0b4fv4kybnhkwf6kgxk28aalbrnb150mhlfjg6dlx0y0z4wm3lqv")))
 
 (define-public deno
   (let* [(target    (or (%current-target-system) (%current-system)))
          (deno.bin  (assoc-ref target->bin-name target))
          (hash      (assoc-ref target->hash target))
-         (version   "2.9.9")
+         (version   "2.9.10")
          (uri       (string-append
                      "https://github.com/denoland/"
                      "deno/releases/download/"
