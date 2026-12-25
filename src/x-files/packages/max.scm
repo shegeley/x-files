@@ -64,7 +64,7 @@
 (define %max-libs
   '("mesa" "libxkbcommon" "glib" "dbus" "nss" "nspr" "fontconfig" "expat"
     "alsa-lib" "zlib" "libnotify" "libva" "libvdpau"
-    "libgcrypt" "gdk-pixbuf" "pulseaudio"
+    "libgcrypt" "gdk-pixbuf" "libpng" "pulseaudio"
     "libx11" "libxcomposite" "libxdamage" "libxext" "libxfixes" "libxrandr"
     "libxtst" "libxrender" "libxi" "libxinerama" "libxcursor" "libxau"
     "libxdmcp" "libice" "libsm" "libxmu" "libxaw" "libxpm" "libxres" "libxscrnsaver"
@@ -84,8 +84,8 @@
 (define %util-linux-lib-input (list %util-linux-package "lib"))
 (define %util-linux-lib (gexp-input %util-linux-package "lib"))
 
-(define %max-version "26.36.0")
-(define %max-build "81334")
+(define %max-version "26.46.0")
+(define %max-build "87845")
 (define %max-full-version (string-append %max-version "." %max-build))
 
 ;; Shell wrapper for the bin/max launcher.  Format args: lib-paths-joined,
@@ -142,7 +142,7 @@ exec env \\
        (uri (string-append "https://download.max.ru/linux/deb/pool/main/m/max/MAX-"
                            %max-full-version ".deb"))
        (sha256
-        (base32 "12bm2p3aw5a9ar25c8hhl0y8iqwd8n34p3ljfbsgyj8pskhi0imq"))))
+        (base32 "04iswgddp2qf62b7z3rzvfljvarsc59mm38ksghkr5nqw2zzh729"))))
     (build-system binary-build-system)
     (arguments
      (list
