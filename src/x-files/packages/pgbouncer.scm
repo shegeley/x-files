@@ -18,7 +18,7 @@
 (define pgbouncer
   (package
     (name "pgbouncer")
-    (version "1.26.1")
+    (version "1.26.2")
     (source
      (origin
        (method url-fetch)
@@ -26,7 +26,7 @@
              "https://github.com/pgbouncer/pgbouncer/releases/download/"
              "pgbouncer_" (string-map (lambda (c) (if (char=? c #\.) #\_ c)) version)
              "/pgbouncer-" version ".tar.gz"))
-       (sha256 (base32 "1na27yd51figr0i0ah2clx1gqb3pfzvhv5qhf79lr15ljhlnm200"))
+       (sha256 (base32 "1msn75h0v22a5civ8xm2n1fvx85j2yivx2aasd41dnhc2r0p4g5w"))
        (patches
         (list (search-path %load-path
                            "x-files/packages/aux/pgbouncer-evdns-cleanup.patch")))))
