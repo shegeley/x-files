@@ -48,7 +48,7 @@
 ;; which exists in Guix.  Flash `rs-key-firmware' instead: its hashes come from
 ;; the release's signed SHA256SUMS.
 
-(define %rs-key-version "0.4.11")
+(define %rs-key-version "0.5.0")
 
 ;; The key's default USB identity: pid.codes' shared PROTOTYPE id, not an
 ;; allocation to the project.  The driver's reader list and the udev rules below
@@ -123,20 +123,21 @@ OpenPGP, PIV, OATH and Yubico-OTP applets appear absent rather than broken."))))
 ;; locks configuration, `strong-pin' raises PIN policy, `2mb'/`16mb' retarget
 ;; the flash layout.
 (define %rs-key-firmware-variants
-  '(("default"        . "19fghfnix8fk5sajpl8pd5ykham7962k04f4n860rw3rns2j1y2d")
-    ("pqc"            . "1dw0m4sa72999p4apv55skkhm8alv09nwbzr9hzxp1bdwavwlcy7")
-    ("display"        . "19mhqynapbgjnqah8nclb8m0pv0j4ynaknwi2i4vl8gb29cwhrkx")
-    ("fips"           . "0dg5pyciwpkwl4jj3wsar5693qn9icf78x53ndfxz2r2zny8c57d")
-    ("fips-pqc"       . "12z96k9xb89xmm0xcj2mka0r1jgxq2crwqc43vw02fqdmgaxmhhi")
-    ("always-uv"      . "1pkz4gyijvkicni05w3z7rvy4dqnqs1lxqr4l7713zfwvc3r4vyl")
-    ("always-uv-pqc"  . "030p7l0m1qm3vr30g61zn0ixcjzrp8lvnj0vg6fkh52j9zr91ra8")
-    ("strict-up"      . "039k992wkpi80s7wh40hhj0z9767xyzz01f8hw472mrmfgwdwh7c")
-    ("strict-up-pqc"  . "1z56bnwkb6xkypc6ipnlpvmwc5i6593gg45fbch7mkii7csacw7l")
-    ("strict-config"  . "1s41fwnrcxwl1f7lpy9gbnadlr8kz3icj7sw5mqa4sq8ax1zvl2w")
-    ("strong-pin"     . "0ikzi56pcfxp7jv1zkrcrwfzr9s5rskwd4gz5agsfxy8m083520x")
-    ("strong-pin-pqc" . "1nzail1z2vbl3mnfbh8phld0adk69qbbbyilamhibs6h58abigrq")
-    ("2mb"            . "194hfd710fk7z4lzca13nbvhd1mb1lw612vrfh5l0bc9pira2rv9")
-    ("16mb"           . "00gc5sp9m8mxajdl6a5p06yirf1kw5nm18kycbk1g9rvv8q5003a")))
+  '(("default"        . "15306jqr1zkwvaj06rncpxi5wv7g0vycx4v7vyzghm0rj2fbvbvd")
+    ("pqc"            . "0xxpsf5vzcvl2j3fv4fy0qs1yw5lip3k2xqrphgg9yp0v4pim1ik")
+    ("display"        . "045zlhaqkpp0p1gna7ja0v42k0d1387fxkpbgjj2yvg9rjfmkyjf")
+    ("fips"           . "1zqwqkvmf3zg6xpzs6q5wybr3701i331d8fyhk1dbj4sfmp7i4gg")
+    ("fips-pqc"       . "0by0ji9zzj43w6ragssa3v8gcsdnrlc5d9m0zdrgcwc3fcfvnavw")
+    ("always-uv"      . "0lndc1q8y76lmv99m38rqwx1v9n074pi99irwx962zg39yda5f0f")
+    ("always-uv-pqc"  . "1y98fw8j19i5izyrwc2q8iinclwzp34xsp17qi3p6gnblidxqqil")
+    ("strict-up"      . "1khqwak8zaavy6whhkk8wfywsrzqhdx7vrhal0p68bwpimbj6y9m")
+    ("strict-up-pqc"  . "066m9jkc7q0h73sq5j2k8ac08nnx7b6ghjhf3fz44s5ipmy1kdr7")
+    ("strict-config"  . "0zqjq616nfj411z6rn3inpmlgxldjmvvgjx17vizdn6r2fyvj4vp")
+    ("romu"           . "0db0sxbqk02dq6kqs9b2hapbh6xdc9isa9b0h2kqxlxb2ayh247k")
+    ("strong-pin"     . "1baqfih9m7r63308v6zxs9l58jb1b6c3dsfv5i52z42k8h5w10fd")
+    ("strong-pin-pqc" . "0nnv55i3wysdm49fn84vqj2rix698jrambfr9jy90w5qvnc5x3a1")
+    ("2mb"            . "1vrggrc7d5jz8nxp9d1a8bbnzlp9bcmf4nd7rnfxzyxf12pi1f5i")
+    ("16mb"           . "1rjjn237i0dfxlqla5ivg03jlqw2mz9vkyrvkc28xdaq4knbj1ys")))
 
 (define* (rs-key-firmware-for #:optional (variant "default"))
   "Return the upstream-built RS-Key firmware image for @var{variant} (a key of
@@ -237,7 +238,7 @@ ATTRS{idProduct}==\"~a\", TAG+=\"uaccess\"~%"
              (commit (string-append "v" %rs-key-version))))
        (file-name (git-file-name "rs-key" %rs-key-version))
        (sha256
-        (base32 "0qmfv8glqjmpn9d3wsrrwl8gs8cwgm66wc86adkq14j44xgn6g0d"))))
+        (base32 "061w4pariy6dn0bkj5xsvrz7lqpcvd0wi93mkrsvhk9a0mjr16zn"))))
     (build-system copy-build-system)
     (arguments
      (list
