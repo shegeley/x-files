@@ -16,7 +16,8 @@
   #:use-module ((gnu packages glib) #:select (dbus
                                               glib
                                               gobject-introspection))
-  #:use-module ((gnu packages gnome) #:select (evince
+  #:use-module ((gnu packages gnome) #:select (dconf
+                                               evince
                                                evolution-data-server
                                                feedbackd
                                                gcr-3
@@ -35,7 +36,7 @@
                                                upower
                                                vala))
   #:use-module ((gnu packages gtk) #:select (gtk+))
-  #:use-module ((gnu packages linux) #:select (linux-pam))
+  #:use-module ((gnu packages linux) #:select (linux-pam pipewire))
   #:use-module ((gnu packages pciutils) #:select (hwdata))
   #:use-module ((gnu packages pkg-config) #:select (pkg-config))
   #:use-module ((gnu packages polkit) #:select (polkit))
@@ -221,7 +222,7 @@
 (define-public phoc
   (package
     (name "phoc")
-    (version "0.57.0")
+    (version "0.59.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -244,7 +245,7 @@
                        (display "int main (void) { return 0; }\n" out)))))
               (sha256
                (base32
-                "1sl05qyq2pvmvhhgsshnqkdh0mk0q20mvbii7m4qk72nzb251x0c"))))
+                "13irjvxgxqhvkfb1xp53kgi0l8j2fcggddnsq8a1qd0796p0dana"))))
     (build-system meson-build-system)
     (arguments
      (list
@@ -262,9 +263,18 @@
                                 "subprojects/wlroots-0.20.x")))
           (add-after 'copy-subprojects 'apply-wlroots-patches
             (lambda _
+              ;; Order and set per subprojects/wlroots.wrap's diff_files.
               (with-directory-excursion "subprojects/wlroots-0.20.x"
-                (invoke "patch" "-p1" "-i"
-                        "../../subprojects/packagefiles/wlroots/0001-Revert-layer-shell-error-on-0-dimension-without-anch.patch"))))
+                (for-each
+                 (lambda (patch)
+                   (invoke "patch" "-p1" "-i"
+                           (string-append "../../subprojects/packagefiles/wlroots/"
+                                          patch)))
+                 '("text-input-v2/0001-text-input-v3-Introduce-version.patch"
+                   "text-input-v2/0002-text-input-Add-version-2-events.patch"
+                   "text-input-v2/0003-text-input-v3-Add-version-2-requests.patch"
+                   "text-input-v2/0004-text-input-v3-Bump-protocol-version-to-2.patch"
+                   "0001-Revert-layer-shell-error-on-0-dimension-without-anch.patch")))))
           (add-after 'copy-subprojects 'patch-paths
             (lambda _
               (substitute* "src/server.c"
@@ -341,7 +351,7 @@ It is the default compositor used by Phosh, the GNOME-based phone shell.")
 (define-public phosh
   (package
     (name "phosh")
-    (version "0.58.0")
+    (version "0.59.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -350,7 +360,7 @@ It is the default compositor used by Phosh, the GNOME-based phone shell.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "0rbymywn133awmwhnhwkjszf685g6h63brkqwxzc57i60wj3g8zn"))))
+                "0s253zkfca5f84jzbxxsrk3bcy7kvlxpxjwyigyx81ky19vya68b"))))
     (build-system meson-build-system)
     (arguments
      (list
@@ -385,6 +395,7 @@ It is the default compositor used by Phosh, the GNOME-based phone shell.")
            wayland-protocols))
     (inputs
      (list appstream
+           dconf
            elogind
            evince
            evolution-data-server
@@ -405,6 +416,7 @@ It is the default compositor used by Phosh, the GNOME-based phone shell.")
            network-manager
            phoc
            polkit-next
+           pipewire
            pulseaudio
            upower
            wayland))
