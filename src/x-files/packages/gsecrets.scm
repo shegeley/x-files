@@ -57,8 +57,8 @@ known breaches.")
 ;; git; `meson.build' carries the released version number as plain data.
 ;; Pin to the commit the "14.1" tag resolves to (tags are mutable refs; the
 ;; commit is not).
-(define %gsecrets-version "14.1")
-(define %gsecrets-commit "ff241d11d91c9528eba8c132c3310b5253132f9a")
+(define %gsecrets-version "14.2")
+(define %gsecrets-commit "202c7269c81bcd89331421d864b617e3e14a17e5")
 
 (define gsecrets-source
   (origin
@@ -68,7 +68,7 @@ known breaches.")
           (commit %gsecrets-commit)))
     (file-name (git-file-name "gsecrets" %gsecrets-version))
     (sha256
-     (base32 "0276gz4hmclqf44y4hn8yj5jgfh87n8myi72xyafvqd014qz32d9"))))
+     (base32 "11xcs3dhwp93la1vf3rf7mcl83d5mj66rqv0v378am4hg0vfcjwp"))))
 
 (define-public gsecrets
   (package
